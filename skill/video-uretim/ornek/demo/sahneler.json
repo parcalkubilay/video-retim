@@ -1,13 +1,12 @@
 {
   "cikti_adi": "demo.mp4",
   "sahneler": [
-    {"tip": "baslik", "dur": 4, "giris_karartma": true, "kicker": "Basit bir soru.", "satirlar": ["Dünyanın en uzun", "nehri hangisi?"], "vurgu": ["en", "uzun"], "arkaplan": "medya/foto1.jpg"},
-    {"tip": "foto", "dur": 4, "gorsel": "medya/foto1.jpg", "yon": "zoom-in", "etiket": {"ust": "Mısır, 1890", "alt": "Nil kıyısı"}, "kaynak": "Yer tutucu · Kamu malı"},
-    {"tip": "panel", "dur": 5, "gorsel": "medya/foto2.jpg", "gorsel_alt": "Kaynak, Peru'daki karlı bir dağa taşındı", "yon": "pan-sol", "kicker": "Amazon", "sayi": {"bas": 6400, "son": 6800, "birim": "km"}, "alt": "2007'deki yeni ölçüme göre", "kaynak": "National Geographic, 2007"},
-    {"tip": "video", "dur": 3, "dosya": "medya/klip1.mp4", "bas": 1},
-    {"tip": "kesinti", "dur": 3, "kicker": "2007 · BREZİLYA", "metin": "Ama bir dakika."},
-    {"tip": "veri", "dur": 6, "kicker": "Klasik ölçüm", "baslik": "Ders kitabının cevabı", "satirlar": [{"ad": "Nil", "deger": 6650, "birim": "km"}, {"ad": "Amazon", "deger": 6400, "birim": "km"}], "kazanan": 0, "kaynak": "Live Science"},
-    {"tip": "liste", "dur": 6, "baslik": "Neden tartışmalı?", "maddeler": [{"baslik": "Kaynak nerede başlıyor?", "aciklama": "En uzak damla hangisi?"}, {"baslik": "Nehir nerede bitiyor?", "aciklama": "Ağız çok geniş."}, {"baslik": "Hangi kollar sayılıyor?", "aciklama": "Nehirler sistem oluşturuyor."}]},
-    {"tip": "baslik", "dur": 4, "son_karartma": true, "kicker": "Yani cevap:", "satirlar": ["Nereden ölçtüğüne bağlı."], "vurgu": ["ölçtüğüne"], "alt": "Ölçüm değişince cevap da değişiyor."}
+    {"tip": "kinetik", "dur": 2.6, "vuruslar": [{"t": 0, "metin": "Bu bir"}, {"t": 0.5, "metin": "DENEME", "zemin": "acik", "boyut": 220}, {"t": 1.2, "metin": "videosudur.", "ikon": "film"}]},
+    {"tip": "foto", "dur": 3, "gecis": "flas", "gorsel": "medya/foto1.jpg", "yon": "zoom-in", "etiket": {"ust": "Yer · Tarih", "alt": "Fotoğraf başlığı"}, "kaynak": "Yer tutucu"},
+    {"tip": "video", "dur": 3, "dosya": "medya/klip1.mp4", "bas": 1, "etiket": {"ust": "Kısa klip", "alt": "Video üstü etiket"}, "kaynak": "Yer tutucu",
+     "ekler": [{"t": 1.0, "tip": "etiket", "metin": "Beliren etiket", "ikon": "unlem", "x": 1100, "y": 300, "ses": true}]},
+    {"tip": "panel", "dur": 4, "gecis": "punch", "gorsel": "medya/foto2.jpg", "gorsel_alt": "Görsel açıklaması", "kicker": "Sayaç", "sayi": {"bas": 0, "son": 1234, "birim": "birim"}, "alt": "Kısa açıklama", "kaynak": "Yer tutucu"},
+    {"tip": "ikonlar", "dur": 4.5, "gecis": "kaydir", "baslik": "Üç temel madde", "maddeler": [{"ikon": "buyutec", "baslik": "Birinci", "aciklama": "Kısa açıklama"}, {"ikon": "takvim", "baslik": "İkinci", "aciklama": "Kısa açıklama"}, {"ikon": "tik", "baslik": "Üçüncü", "aciklama": "Kısa açıklama"}]},
+    {"tip": "kinetik", "dur": 3, "son_karartma": true, "vuruslar": [{"t": 0, "metin": "Son"}, {"t": 0.6, "metin": "cümle.", "zemin": "acik"}]}
   ]
 }

@@ -1,51 +1,81 @@
 ---
 name: video-uretim
-description: Senaryodan gerçek arşiv görselleri, seslendirme ve kendi montaj şablonlarımızla MP4 video üretir (Chromium + FFmpeg, bulutta). Video üret, montajla, render et denince kullan.
+description: Bir kanalın kendi profiline (niş, renk teması, ses, tempo) göre senaryodan 1080p MP4 video üretir; arşiv görüntüleri, ElevenLabs ile üretilen görsel/video/seslendirme ve kodla çizilen hareketli grafikler kullanır (Chromium + FFmpeg, bulutta). Video üret, montajla, render et, seslendir denince kullan.
 ---
 
 # Video Üretim
 
-Bir senaryoyu veya konuyu, kanalın kendi montaj diliyle (teknik bankasındaki şablonlar) **gerçek arşiv malzemesi + kodla çizilen grafikler** kullanarak 1080p MP4'e çevirir. Her şey bulut oturumunda olur; kullanıcının bilgisayarına hiçbir şey indirilmez. Bitmiş video kullanıcıya dosya olarak gönderilir.
+Bir senaryoyu, **o kanalın profiline göre** hareketli, seri kurgulu bir 1080p MP4'e çevirir. Skill hiçbir nişe, konuya ya da görsel stile bağlı değildir: renk, yazı tipi, ses, tempo, efekt seviyesi ve kanala özel sahne tipleri **kanal profilinden** gelir (`references/kanal-profili.md`). Her şey bulut oturumunda olur; bitmiş video kullanıcıya dosya olarak gönderilir.
 
-Motor: grafik sahneler `motor/index.html` içinde Chromium'da kare kare çizilir, FFmpeg ile sahne başına MP4 yapılır, sonra birleştirilip ses eklenir. HeyGen, Remotion gibi dış araçlara bağımlılık yoktur.
+Motor: grafik sahneler `motor/index.html` içinde Chromium'da kare kare çizilir, FFmpeg ile birleştirilir, seslendirme ve efektler karıştırılır.
 
-## Başlamadan önce: eksik kontrolü (her zaman ilk adım)
+## 1. Başlamadan önce: sor ve kontrol et
 
-Kullanıcı eksikleri baştan bilmek istiyor. İşe başlamadan şunları kontrol et ve eksik olanları **tek mesajda** bildir:
+**Eksik ya da belirsiz bilgiyle üretime başlama.** Önce aşağıdakileri kontrol et; eksik olan her şeyi **tek mesajda**, net sorular hâlinde kullanıcıya sor ve cevabı bekle (AskUserQuestion uygunsa onu kullan):
 
-1. **Ağ:** `python3 scripts/arsiv_ara.py ara test --proje /tmp/t --adet 1` çalıştır. Hata veren kaynaklar engellidir → `references/kurulum.md`'deki alan adı listesinin ortamın "İzin verilen alan adları" bölümüne eklenmesini iste. (Chat'teki kod ortamı bu ayarı kullanmaz; üretim Claude Code bulut oturumunda yapılmalı.)
-2. **Araçlar:** `ffmpeg -version`, `node -e "require('playwright')"`, `python3 -c "import PIL"`. Eksikse `pip install --break-system-packages pillow` / `npm i -g playwright` dene. Harita sahneleri için bir kez `cd motor && npm install` (d3-geo, topojson-client, world-atlas).
-3. **Seslendirme:** Bağlı bir ses (TTS) bağlayıcısı var mı? Yoksa video seslendirmesiz olur (yalnızca kodla üretilen geçiş/pop efektleri ve varsa müzik); bunu söyle.
-4. **Görsel üretimi (Flow):** Flow bağlayıcısı oturumda görünüyor mu? (ToolSearch ile ara.) Yoksa yalnızca arşiv + kodla çizilen grafiklerle devam edileceğini söyle.
-5. **Teknik Bankası:** Claude Docs'taki "Teknik Bankası" dokümanını oku (https://claude.ai/artifact/RcBrdbvkQgR87GhAk6YMSD). Yasaklar'daki teknikleri kullanma.
+1. **Kanal profili** var mı? (`kanallar/<kanal>/kanal.json`) Yoksa ya da alanları boşsa: niş, hedef kitle, anlatım tonu, renk teması, yazı tipi, ses (voice_id), video süresi, efekt seviyesi. Kullanıcı ses ve temayı kanal kurulurken kendisi bildirir; bunları tahmin etme.
+2. **Bu video için:** konu, senaryo (hazır mı, yazılacak mı?), hedef süre, olmazsa olmaz sahneler, kaçınılacak şeyler.
+3. **Teknik kontrol** (sormadan yap, sadece eksikleri bildir):
+   - Ağ: `python3 scripts/arsiv_ara.py ara test --proje <geçici> --adet 1`. Hata veren kaynak varsa `references/kurulum.md`'deki alan adlarını iste.
+   - Araçlar: `ffmpeg -version`, `node -e "require('playwright')"`, `python3 -c "import PIL"`.
+   - ElevenLabs bağlayıcısı (seslendirme + görsel/video üretimi) oturumda mı? ToolSearch ile `elevenlabs` ara. Yoksa söyle.
+4. **Teknik Bankası:** https://claude.ai/artifact/RcBrdbvkQgR87GhAk6YMSD dokümanını oku. "Yasaklar"daki teknikleri kullanma, "Kullanılacaklar"daki kanal kararlarına uy.
 
-## İş akışı
+## 2. Kurgu prensipleri
 
-1. **Proje klasörü:** GitHub deposu bağlıysa `<depo>/projeler/<kisa-ad>/`, değilse geçici bir klasör oluştur. İçinde: `sahneler.json`, `medya/`, isteğe bağlı `ses.mp3` (seslendirme) ve `muzik.mp3`.
-2. **Senaryo → sahne listesi:** Kullanıcı **seri, akıcı anlatım** istiyor: sahneler 2–4 sn (bilgi sahneleri en fazla 6–7 sn), her sahnede en az bir hareketli öğe. Tipleri `references/sahne-tipleri.md`'den seç; `kinetik`, `harita`, `yaris`, `ikonlar` ve `ekler` (beliren ikon/ok/daire/etiket) + `gecis` (flas/punch/kaydir) temel araçlardır. Uzun Ken Burns fotoğraf sahnelerinden kaçın. Her 10 sn'de en az bir gerçek görüntü (tercihen kısa video klip).
-   - Seslendirme varsa sahne süreleri seslendirmenin zamanlamasına göre ayarlanır (cümle başları sahne başı olur).
-3. **Medya bul:** Her görsel ihtiyacı için `scripts/arsiv_ara.py ara "<İngilizce sorgu>" --proje <dir> [--tur video]`. Ardından **kolaj görselini mutlaka aç ve bak** (Read). Doğru kişi, yer, dönem mi? Kalitesi yeterli mi? Yanlış eşleşme belgeselde ciddi hatadır.
-   - Seçimi `arsiv_ara.py indir <etiket> <no> --proje <dir> --ad <isim>` ile indir. Lisansı `kontrol` veya `dikkat` olanları kullanıcıya sormadan indirme.
-   - Wikimedia sık sık 429 verir: betik bekleyip yeniden dener, fotoğrafları 1920/3840 px küçük boyuttan, videoları hazır kopyalardan (transcoded) indirir. Elle döngüyle zorlama.
-   - Arşivde karşılığı olmayan sahneler için Flow ile görsel/kısa video üretilebilir. Tarihî bir şeyi canlandıran her yapay zekâ görselinin ekranında "Canlandırma" etiketi olmalı (`ekler` ile etiket); gerçek fotoğraf gibi sunulmaz. Kaynakçaya "Yapay zekâ ile üretildi (Flow)" diye girer. Gerçek arşiv malzemesi her zaman önceliklidir.
-4. **Önizleme:** Her sahnenin en kalabalık anından kare al: `node motor/render.js onizleme <dir> <no> <sn> <sn>` (video sahnelerinde üst katmanla birlikte). Karelere bak; taşan yazı, okunmayan metin, yanlış görsel varsa düzelt. Tam render'dan önce bu adım atlanmaz.
-5. **Render:** `node motor/render.js render <dir>`. Uzun videolarda (5 dk+) arka planda çalıştır. Hız: 1 dk video ≈ 3 dk render. Tek sahne düzeltmesi: `render <dir> <no>`, yalnızca o sahne yeniden üretilir.
-6. **Kontrol:** Bitmiş videodan 9–16 kare kolajı çıkar ve bak (ffmpeg `select` + `tile`). Ses seviyesini `volumedetect` ile kontrol et.
-7. **Teslim:** Videoyu SendUserFile ile gönder (kullanıcıya kartı tıklayarak açacağını söyle). `cikti/aciklama-kaynakca.txt` içeriğini YouTube açıklaması için ver. Proje dosyalarını (sahneler.json, kaynakca.json, medya/) GitHub deposuna kaydet; bitmiş MP4'ler depoya girmez (.gitignore).
+- **Seri ve akıcı:** Anlatımın ritmine göre kes. Bir görüntü, söylenen şey bitince değişir; aynı görüntüde uzun süre bekleme. Kanal profilindeki `tempo` esastır (varsayılan sahne 2–4 sn, bilgi sahnesi en fazla 6–7 sn).
+- **Her sahnede bir hareket:** Kamera hareketi, beliren öğe, kelime vuruşu, çizilen grafik ya da video. Tamamen durağan kare yok.
+- **Görüntü anlatılanı göstersin:** Her cümle için "izleyici şu an ne görmeli?" sorusunu sor. Söylenen sayı ekranda sayıya, karşılaştırma görsel karşılaştırmaya, yer haritaya ya da o yerin görüntüsüne dönüşsün.
+- **Çeşitlilik:** Aynı sahne tipi art arda en fazla 2 kez. Gerçek ya da üretilmiş görüntü ile grafik dönüşümlü gelsin.
+- **Okunabilirlik:** Ekranda bir anda tek fikir. Yazı kısa, büyük, en az 2 sn ekranda. Vurgu rengi yalnızca önemli kelimede.
+- **Kanala özel sahneler:** Konsepte özel görselleştirmeler (harita, zaman çizelgesi, karşılaştırma yarışı vb.) kanal kurulurken birlikte tasarlanır ve motora o kanal için eklenir (`references/sahne-tipleri.md` → "Yeni tip eklemek"). Bir kanalın özel sahnesini başka kanala taşıma.
 
-## Kurallar
+## 3. Ses
 
-- **Lisans:** Ticari kanal için yalnızca kamu malı, CC0, CC BY, Pexels ve Pixabay lisansları. NC ve ND otomatik elenir. BY-SA kullanıcı onayı olmadan kullanılmaz. Her kullanılan dosya kaynakçaya girer.
-- **Content ID:** Kamu malı arşiv videoları bile hak talebi alabilir; kullanıcıya bunu hatırlat.
-- **Ses:** Claude sesi duyamaz. Seviyeyi ölç, ama ses kalitesinin son kontrolünü kullanıcıya bırak ve bunu söyle.
-- **Renk ve font:** Varsayılan palet koyu lacivert-siyah zemin + kehribar vurgu (#E8A33D), font Inter. Kanal brief'i başka bir palet söylüyorsa `motor/index.html` içindeki `:root` değişkenlerini değiştir.
-- **Kopyalama yok:** Başka kanalların logo, karakter veya birebir şablonları kullanılmaz.
+- **Seslendirme:** Kanal profilindeki ElevenLabs sesiyle (`references/seslendirme.md`). Ses seçimini kullanıcı kanal kurulurken yapar; değiştirme.
+- **Zamanlama:** Seslendirme önce üretilir, kelime zamanları çıkarılır, sahneler buna göre kesilir. Kelime vuruşları söylendiği anda ekrana gelir.
+- **Efektler yerinde ve az:** Efekt yalnızca anlamlı anlarda çalar: bölüm geçişi, ters köşe, önemli bir rakam. Her geçişte, her ikonda efekt yok. Motor efektleri otomatik seyreltir (en az 2,5 sn aralık) ve normalden kısık karıştırır; seslendirme varken daha da kısar. Seviye kanal profilinde: `kapali` / `az` (varsayılan) / `orta`.
+- Claude sesi duyamaz: seviyeyi ölç (`volumedetect`), son dinlemeyi kullanıcıya bırak ve bunu söyle.
+
+## 4. Görsel malzeme
+
+Öncelik sırası (kanal profili aksini söylemiyorsa):
+1. **Kendi üretimimiz:** ElevenLabs ile görsel ya da kısa video (`references/gorsel-uretim.md`). Telif ve hak talebi riski en düşük malzeme budur. Stil, kanal profilindeki `uretim_stili`ne uyar; bir videodaki üretimler birbirine benzemeli.
+2. **Kamu malı / CC0 arşiv:** `scripts/arsiv_ara.py`.
+3. **CC BY:** Yalnızca gerekirse, atıfla.
+
+Arşivden her seçimde **kolajı aç ve bak** (Read): doğru kişi, yer, dönem mi? Yanlış eşleşme belgeselde ciddi hatadır.
+
+## 5. Lisans ve hak talebi (Content ID)
+
+`references/lisans.md`'yi uygula. Özetle:
+- Mümkün olduğunca lisanslı ve hak talebi riski taşıyan malzeme **kullanılmaz**.
+- Kullanılması gerekirse riski düşük tutacak şekilde: tek klip en fazla 6 sn (motor uyarır), toplamda az, orijinal sesi kapalı, üstünde dönüştürücü grafik ya da anlatım var.
+- Müzik, haber yayını, film ve TV kesitleri, başka YouTube videoları kullanılmaz.
+- NC ve ND otomatik elenir. BY-SA ve lisansı belirsiz dosyalar kullanıcı onayı olmadan kullanılmaz.
+- Her kullanılan dosya kaynakçaya girer. Teslimde hak talebi riskini kısaca hatırlat.
+
+## 6. İş akışı
+
+1. **Bilgi topla** (Bölüm 1). Eksik varsa sor, bekle.
+2. **Senaryo → seslendirme → sahne planı.** Senaryo onaylıysa seslendir, kelime zamanlarını çıkar, sahneleri cümlelere oturt. `sahneler.json` yaz (`references/sahne-tipleri.md`).
+3. **Malzeme:** Üret ya da arşivden bul. Her görsele bak.
+4. **Önizleme:** Her sahnenin en kalabalık anından kare al: `node motor/render.js onizleme <dir> <no> <sn>...`. Taşan yazı, çakışan etiket, yanlış görsel varsa düzelt. Bu adım atlanmaz.
+5. **Render:** `node motor/render.js render <dir>`. Uzun videoları arka planda çalıştır. Tek sahne düzeltmesi: `render <dir> <no>`.
+6. **Kontrol:** Bitmiş videodan 16–25 karelik kolaj çıkar ve bak. Ses seviyesini ölç.
+7. **Teslim:** Videoyu SendUserFile ile gönder (kartı tıklayarak açacağını söyle). `cikti/aciklama-kaynakca.txt` içeriğini YouTube açıklaması için ver.
+8. **Kayıt:** Kullanıcı videoyu **onayladıktan sonra** proje dosyalarını (sahneler.json, kaynakca.json, medya/, seslendirme metni) GitHub deposuna kaydet. Onaydan önce kaydetme. Bitmiş MP4 depoya girmez.
 
 ## Dosyalar
 
-- `motor/index.html`: sahne tipleri (baslik, kesinti, veri, liste, panel, foto, kinetik, harita, yaris, ikonlar) + ekler katmanı + geçişler + efektler (grain, vinyet, Ken Burns)
-- `motor/render.js`: önizleme, render, harita geometrisi (Natural Earth), video kesme + saydam üst katman, ses efekti sentezi, ses karıştırma (müzik seslendirmenin altında otomatik kısılır), kaynakça
-- `scripts/arsiv_ara.py`: Wikimedia, LOC, NASA, Internet Archive, Pexels, Pixabay araması + lisans filtresi + indirme
-- `references/sahne-tipleri.md`: sahneler.json alanları
+- `motor/index.html`: temel sahne tipleri, ekler katmanı (beliren ikon/etiket/ok/daire/sayı), geçişler, kanal teması
+- `motor/render.js`: önizleme, render, video kesme + üst katman, kanal profili okuma, seyrek/kısık efekt sentezi, ses karıştırma, kaynakça
+- `scripts/arsiv_ara.py`: Wikimedia, LOC, NASA, Internet Archive, Pexels, Pixabay araması + lisans filtresi + indirme (Wikimedia hız sınırına dayanıklı)
+- `references/kanal-profili.md`: kanal profili alanları ve kanal kurulumu
+- `references/sahne-tipleri.md`: sahneler.json alanları, ekler, geçişler, yeni tip ekleme
+- `references/seslendirme.md`: ElevenLabs ile seslendirme ve zamanlama
+- `references/gorsel-uretim.md`: ElevenLabs ile görsel/video üretimi
+- `references/lisans.md`: lisans ve hak talebi kuralları
 - `references/kurulum.md`: ağ izinleri ve anahtarlar
-- `ornek/demo/`: tüm tipleri içeren, yer tutucu medyalı deneme projesi (`node motor/render.js render ornek/demo`)
+- `ornek/kanal.json`: boş kanal profili şablonu
+- `ornek/demo/`: yer tutucu medyalı, konudan bağımsız deneme projesi

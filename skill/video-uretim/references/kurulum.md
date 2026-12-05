@@ -25,5 +25,8 @@ Not: Chat (claude.ai sohbet) içindeki kod ortamı bu ayarı kullanmaz. Üretim 
 - Pixabay: anahtar URL'de gittiği için ortam değişkeni: `PIXABAY_API_KEY=...` (Ortam değişkenleri bölümü).
 Wikimedia, LOC, NASA ve Internet Archive anahtarsız çalışır.
 
-## 3. Kalıcılık
-Bulut oturumunun çalışma klasörü geçicidir. Skill hesapta kalıcıdır; proje dosyaları için GitHub deposu önerilir.
+## 3. ElevenLabs
+Seslendirme ve görsel/video üretimi için ElevenLabs bağlayıcısı claude.ai → Ayarlar → Bağlayıcılar'dan eklenir. Bulut oturumunda ayrıca alan adı izni gerekmez.
+
+## 4. Kalıcılık
+Bulut oturumunun çalışma klasörü geçicidir. Skill'in güncel sürümü ve kanal/proje dosyaları GitHub deposunda durur. Motor ek paket kurulumu gerektirmez (Playwright ve FFmpeg ortamda hazır).

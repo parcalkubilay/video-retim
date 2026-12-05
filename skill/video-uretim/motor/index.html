@@ -77,7 +77,7 @@ veri:{build(s){
       <div class="abs" style="left:0;top:0;font-size:52px;font-weight:700">${esc(x.ad)}</div>
       <div class="abs bar" style="left:0;top:76px;height:44px;width:0;border-radius:10px;background:#3A4656"></div>
       <div class="abs val" style="left:0;top:70px;font-size:48px;font-weight:700;color:#C9D1DB"></div>
-      <div class="abs badge" style="left:-86px;top:4px;width:62px;height:62px;border-radius:31px;background:var(--acc);color:#0C0F14;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0">1</div></div>`);
+      <div class="abs badge" style="left:-86px;top:4px;width:62px;height:62px;border-radius:31px;background:var(--acc);color:var(--bg);font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0">1</div></div>`);
     content.append(row);return row});
   const src=s.kaynak?$(`<div class="abs src" style="left:180px;top:950px;width:1500px">Kaynak: ${esc(s.kaynak)}</div>`):null;if(src)content.append(src);
   return {k,h,els,src,max}},
@@ -162,7 +162,7 @@ const ICON={
  tik:'<path d="M12 54L38 80L88 22"/>',
 };
 function iconSvg(ad,boyut=100,renk='currentColor',kalinlik=7){return `<svg viewBox="0 0 100 100" width="${boyut}" height="${boyut}" fill="none" stroke="${renk}" stroke-width="${kalinlik}" stroke-linecap="round" stroke-linejoin="round">${ICON[ad]||ICON.unlem}</svg>`}
-function rozet(ad,cap=140,zemin='var(--acc)',renk='#0C0F14'){return `<div style="width:${cap}px;height:${cap}px;border-radius:50%;background:${zemin};display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.45)">${iconSvg(ad,cap*.56,renk,8)}</div>`}
+function rozet(ad,cap=140,zemin='var(--acc)',renk='var(--bg)'){return `<div style="width:${cap}px;height:${cap}px;border-radius:50%;background:${zemin};display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.45)">${iconSvg(ad,cap*.56,renk,8)}</div>`}
 function popIn(el,t,a,dur=.38,base=''){if(!el)return 0;const x=p(t,a,a+dur);const k=x<=0?0:eob(x);el.style.opacity=clamp(x*3);
   const wob=x>=1?Math.sin((t-a-dur)*3.2)*2:0;el.style.transform=`${base} scale(${Math.max(0,k)}) rotate(${(1-Math.min(1,x))*-14+wob}deg)`;return x;}
 function sarsinti(t,a,guc=14,sure=.28){const x=p(t,a,a+sure);if(x<=0||x>=1)return [0,0];const d=(1-x)*guc;return [Math.sin(t*97)*d,Math.cos(t*83)*d];}
@@ -171,11 +171,11 @@ function sarsinti(t,a,guc=14,sure=.28){const x=p(t,a,a+sure);if(x<=0||x>=1)retur
 // {t, tip:'ikon'|'etiket'|'ok'|'daire'|'sayi', x, y, ...}
 const ekKatman=document.getElementById('ekler');
 function eklerKur(list){ekKatman.innerHTML='';return (list||[]).map(e=>{let el;
-  if(e.tip==='ikon'){el=$(`<div class="abs" style="left:${e.x}px;top:${e.y}px;width:0;height:0"><div class="pp" style="position:absolute;left:${-(e.boyut||140)/2}px;top:${-(e.boyut||140)/2}px">${rozet(e.ikon,e.boyut||140,e.zemin||'var(--acc)',e.renk||'#0C0F14')}</div></div>`);}
-  else if(e.tip==='etiket'){el=$(`<div class="abs" style="left:${e.x}px;top:${e.y}px;width:0;height:0"><div class="pp" style="position:absolute;left:0;top:0;transform-origin:0 50%;background:${e.zemin||'var(--acc)'};color:${e.renk||'#0C0F14'};font-weight:800;font-size:${e.boyut||46}px;padding:.22em .55em;border-radius:14px;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.45)">${e.ikon?`<span style="display:inline-block;vertical-align:-0.12em;margin-right:.3em">${iconSvg(e.ikon,(e.boyut||46)*1.05,'currentColor',10)}</span>`:''}${esc(e.metin)}</div></div>`);}
+  if(e.tip==='ikon'){el=$(`<div class="abs" style="left:${e.x}px;top:${e.y}px;width:0;height:0"><div class="pp" style="position:absolute;left:${-(e.boyut||140)/2}px;top:${-(e.boyut||140)/2}px">${rozet(e.ikon,e.boyut||140,e.zemin||'var(--acc)',e.renk||'var(--bg)')}</div></div>`);}
+  else if(e.tip==='etiket'){el=$(`<div class="abs" style="left:${e.x}px;top:${e.y}px;width:0;height:0"><div class="pp" style="position:absolute;left:0;top:0;transform-origin:0 50%;background:${e.zemin||'var(--acc)'};color:${e.renk||'var(--bg)'};font-weight:800;font-size:${e.boyut||46}px;padding:.22em .55em;border-radius:14px;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.45)">${e.ikon?`<span style="display:inline-block;vertical-align:-0.12em;margin-right:.3em">${iconSvg(e.ikon,(e.boyut||46)*1.05,'currentColor',10)}</span>`:''}${esc(e.metin)}</div></div>`);}
   else if(e.tip==='ok'){const L=Math.hypot(e.x2-e.x,e.y2-e.y),ang=Math.atan2(e.y2-e.y,e.x2-e.x)*180/Math.PI;
-    el=$(`<div class="abs" style="left:${e.x}px;top:${e.y}px;width:${L}px;height:0;transform-origin:0 0;transform:rotate(${ang}deg)"><div class="ln" style="position:absolute;left:0;top:-5px;height:10px;border-radius:5px;background:${e.renk||'var(--acc)'};width:0"></div><div class="hd" style="position:absolute;left:${L-34}px;top:-22px;opacity:0">${`<svg width="44" height="44" viewBox="0 0 44 44"><path d="M4 4L40 22L4 40Z" fill="${e.renk||'#E8A33D'}"/></svg>`}</div></div>`);el._L=L;}
-  else if(e.tip==='daire'){const r=e.r||90;el=$(`<svg class="abs" style="left:${e.x-r-12}px;top:${e.y-r-12}px" width="${2*r+24}" height="${2*r+24}"><ellipse cx="${r+12}" cy="${r+12}" rx="${r}" ry="${r*(e.basik||1)}" fill="none" stroke="${e.renk||'#E8A33D'}" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-100 ${r+12} ${r+12})"/></svg>`);}
+    el=$(`<div class="abs" style="left:${e.x}px;top:${e.y}px;width:${L}px;height:0;transform-origin:0 0;transform:rotate(${ang}deg)"><div class="ln" style="position:absolute;left:0;top:-5px;height:10px;border-radius:5px;background:${e.renk||'var(--acc)'};width:0"></div><div class="hd" style="position:absolute;left:${L-34}px;top:-22px;opacity:0">${`<svg width="44" height="44" viewBox="0 0 44 44"><path d="M4 4L40 22L4 40Z" fill="${e.renk||getComputedStyle(document.documentElement).getPropertyValue('--acc')||'#E8A33D'}"/></svg>`}</div></div>`);el._L=L;}
+  else if(e.tip==='daire'){const r=e.r||90;el=$(`<svg class="abs" style="left:${e.x-r-12}px;top:${e.y-r-12}px" width="${2*r+24}" height="${2*r+24}"><ellipse cx="${r+12}" cy="${r+12}" rx="${r}" ry="${r*(e.basik||1)}" fill="none" stroke="${e.renk||getComputedStyle(document.documentElement).getPropertyValue('--acc')||'#E8A33D'}" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-100 ${r+12} ${r+12})"/></svg>`);}
   else if(e.tip==='sayi'){el=$(`<div class="abs head" style="left:${e.x}px;top:${e.y}px;font-size:${e.boyut||120}px;color:${e.renk||'var(--fg)'};text-shadow:0 4px 30px rgba(0,0,0,.7)"></div>`);}
   else return null;
   el.style.opacity=0;ekKatman.append(el);return {e,el};}).filter(Boolean)}
@@ -185,7 +185,7 @@ function eklerCiz(items,t){items.forEach(({e,el})=>{const bit=e.bitis??1e9;const
   else if(e.tip==='daire'){el.style.opacity=t>=e.t?1-cik:0;el.querySelector('ellipse').setAttribute('stroke-dashoffset',100-100*eo(p(t,e.t,e.t+.5)));}
   else if(e.tip==='sayi'){el.style.opacity=(t>=e.t?1:0)*(1-cik);const k=eio(p(t,e.t,e.t+(e.sure||1.5)));el.textContent=fmt(lerp(e.bas||0,e.son||0,k))+(e.birim?' '+e.birim:'');}
 });}
-function eklerOlaylar(list){return (list||[]).filter(e=>e.tip!=='sayi').map(e=>({t:e.t,ses:e.tip==='ok'||e.tip==='daire'?'cizgi':'pop'}));}
+function eklerOlaylar(list){return (list||[]).filter(e=>e.ses).map(e=>({t:e.t,ses:e.ses===true?'pop':e.ses}));}
 
 Object.assign(TYPES,{
 // Kinetik yazı: kelime grupları sert vuruşlarla ekrana çarpar. alanlar: vuruslar[{t, metin, vurgu[], boyut, zemin:'koyu'|'acik', ikon, alt}], arkaplan
@@ -194,10 +194,10 @@ kinetik:{build(s){
   let img=null;if(s.arkaplan){img=$(`<img class="cover" src="${s.arkaplan}" style="filter:blur(14px) brightness(.32);transform:scale(1.15)">`);content.append(img);}
   const beats=(s.vuruslar||[]).map(b=>{const acik=b.zemin==='acik';const fs=b.boyut||(b.metin.length>16?130:180);
     const el=$(`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
-      ${b.ikon?`<div class="ik" style="margin-bottom:34px">${rozet(b.ikon,150,acik?'#0C0F14':'var(--acc)',acik?'#E8A33D':'#0C0F14')}</div>`:''}
-      <div class="head tx" style="font-size:${fs}px;letter-spacing:-4px;text-align:center;white-space:nowrap;color:${acik?'#0C0F14':'var(--fg)'}">${words(b.metin,b.vurgu||[]).replace(/class="word acc"/g,acik?'class="word" style="color:#fff"':'class="word acc"')}</div>
+      ${b.ikon?`<div class="ik" style="margin-bottom:34px">${rozet(b.ikon,150,acik?'var(--bg)':'var(--acc)',acik?'var(--acc)':'var(--bg)')}</div>`:''}
+      <div class="head tx" style="font-size:${fs}px;letter-spacing:-4px;text-align:center;white-space:nowrap;color:${acik?'var(--bg)':'var(--fg)'}">${words(b.metin,b.vurgu||[]).replace(/class="word acc"/g,acik?'class="word" style="color:#fff"':'class="word acc"')}</div>
       ${b.alt?`<div class="al" style="margin-top:26px;font-size:46px;font-weight:600;color:${acik?'#1A1A1A':'var(--mut)'}">${esc(b.alt)}</div>`:''}
-      <div class="cz" style="margin-top:30px;height:12px;border-radius:6px;background:${acik?'#0C0F14':'var(--acc)'};width:0"></div></div>`);
+      <div class="cz" style="margin-top:30px;height:12px;border-radius:6px;background:${acik?'var(--bg)':'var(--acc)'};width:0"></div></div>`);
     content.append(el);return {b,el,acik}});
   return {bg,img,beats}},
  render(r,t,s){let aktif=-1;r.beats.forEach((x,i)=>{if(t>=x.b.t)aktif=i});
@@ -210,91 +210,7 @@ kinetik:{build(s){
     x.el.querySelector('.cz').style.width=(260*eo(p(t,x.b.t+.15,x.b.t+.5)))+'px';
     r.bg.style.opacity=x.acik?1:0;});
   if(r.img)r.img.style.opacity=aktif>=0&&r.beats[aktif].acik?0:1;},
- olaylar(s){return (s.vuruslar||[]).map((b,i)=>({t:b.t,ses:b.zemin==='acik'||i===0?'hit':'tik'}))}},
-
-// Harita: gerçek dünya kara verisi üstünde kamera hareketi ve nehrin çizilerek akması.
-// alanlar: kamera[{t,bbox:[lon0,lat0,lon1,lat1]}], nehirler[{ad,noktalar[[lon,lat]],bas,sure,km,renk,sayac,kalinlik}], isaretler[{t,lon,lat,metin,ikon,yon}], kicker, baslik
-// render.js _kara, _sinir, _kam, _pts, _xy alanlarını önceden hesaplar.
-harita:{build(s){
-  const svg=$(`<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
-    <defs><radialGradient id="okyanus" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#132033"/><stop offset="1" stop-color="#070B12"/></radialGradient>
-    <filter id="parilti" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-    <rect class="ok" x="-1e5" y="-1e5" width="2e5" height="2e5" fill="url(#okyanus)"/>
-    <path d="${s._kara}" fill="#1C2532" stroke="#33415A" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-    <path d="${s._sinir}" fill="none" stroke="#2C384B" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
-    <g class="nh"></g></svg>`);
-  content.append(svg);
-  const nh=svg.querySelector('.nh');
-  const rivers=(s.nehirler||[]).map(n=>{const renk=n.renk||'#E8A33D';
-    const glow=document.createElementNS('http://www.w3.org/2000/svg','polyline');glow.setAttribute('fill','none');glow.setAttribute('stroke',renk);glow.setAttribute('stroke-width',(n.kalinlik||7)*2.4);glow.setAttribute('opacity','.35');glow.setAttribute('filter','url(#parilti)');glow.setAttribute('vector-effect','non-scaling-stroke');glow.setAttribute('stroke-linecap','round');glow.setAttribute('stroke-linejoin','round');
-    const ln=glow.cloneNode();ln.setAttribute('stroke-width',n.kalinlik||7);ln.setAttribute('opacity','1');ln.removeAttribute('filter');
-    nh.append(glow,ln);const pts=n._pts;const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
-    const head=$(`<div class="abs" style="left:0;top:0;opacity:0"><div style="position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 0 0 6px ${renk}88,0 0 30px ${renk}"></div></div>`);
-    const cnt=n.sayac?$(`<div class="abs" style="left:0;top:0;opacity:0;font-size:52px;font-weight:800;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.9)"></div>`):null;
-    const ad=n.ad?$(`<div class="abs" style="left:0;top:0;opacity:0;font-size:40px;font-weight:800;color:${renk};text-shadow:0 3px 16px rgba(0,0,0,.95);letter-spacing:.5px">${esc(n.ad.toLocaleUpperCase('tr'))}</div>`):null;
-    [head,cnt,ad].forEach(e=>e&&content.append(e));
-    return {n,glow,ln,pts,cum,head,cnt,ad}});
-  const pins=(s.isaretler||[]).map(m=>{const yon=m.yon||'sag';
-    const el=$(`<div class="abs" style="left:0;top:0;width:0;height:0;opacity:0">
-      <div class="dt" style="position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:12px;background:var(--acc);border:4px solid #fff"></div>
-      <div class="pp" style="position:absolute;${yon==='sol'?'right:28px':'left:28px'};top:${-36+(m.dy||0)}px;transform-origin:${yon==='sol'?'100%':'0'} 50%;display:flex;align-items:center;gap:14px;background:rgba(12,15,20,.92);border:2px solid var(--acc);padding:10px 22px 10px ${m.ikon?'12px':'22px'};border-radius:16px;white-space:nowrap">
-        ${m.ikon?rozet(m.ikon,50):''}<span style="font-size:34px;font-weight:700">${esc(m.metin||'')}</span></div></div>`);
-    content.append(el);return {m,el}});
-  const hd=(s.kicker||s.baslik)?$(`<div class="abs" style="left:120px;top:90px">${s.kicker?`<div class="kicker acc" style="font-size:32px;font-weight:700;letter-spacing:1px">${esc(s.kicker.toLocaleUpperCase('tr'))}</div>`:''}${s.baslik?`<div class="head" style="font-size:78px;margin-top:6px;text-shadow:0 4px 24px rgba(0,0,0,.8)">${esc(s.baslik)}</div>`:''}</div>`):null;
-  if(hd)content.append(hd);
-  return {svg,rivers,pins,hd}},
- render(r,t,s){const K=s._kam;let vb=K[0].vb;
-  for(let i=0;i<K.length-1;i++){if(t>=K[i].t){const k=eio(p(t,K[i].t,K[i+1].t));vb=K[i].vb.map((v,j)=>lerp(v,K[i+1].vb[j],k));}}
-  if(t>=K[K.length-1].t)vb=K[K.length-1].vb;
-  r.svg.setAttribute('viewBox',vb.join(' '));const ekr=(x,y)=>[(x-vb[0])/vb[2]*1920,(y-vb[1])/vb[3]*1080];
-  r.rivers.forEach(R=>{const n=R.n;const k=eio(p(t,n.bas||0,(n.bas||0)+(n.sure||3)));const L=R.cum[R.cum.length-1]*k;
-    const out=[];let hx=R.pts[0][0],hy=R.pts[0][1];
-    for(let i=0;i<R.pts.length;i++){if(R.cum[i]<=L){out.push(R.pts[i]);hx=R.pts[i][0];hy=R.pts[i][1];}else{const a=R.pts[i-1],b=R.pts[i];const f=(L-R.cum[i-1])/(R.cum[i]-R.cum[i-1]);hx=lerp(a[0],b[0],f);hy=lerp(a[1],b[1],f);out.push([hx,hy]);break;}}
-    const str=out.map(q=>q[0].toFixed(2)+','+q[1].toFixed(2)).join(' ');R.ln.setAttribute('points',str);R.glow.setAttribute('points',str);
-    const [sx,sy]=ekr(hx,hy);const vis=t>=(n.bas||0)?1:0;const bitti=k>=1;
-    R.head.style.opacity=vis*(bitti?1-p(t,(n.bas||0)+(n.sure||3),(n.bas||0)+(n.sure||3)+.4):1);R.head.style.left=sx+'px';R.head.style.top=sy+'px';
-    if(R.cnt){R.cnt.style.opacity=vis*(1-p(t,n.sayac_bitis??1e9,(n.sayac_bitis??1e9)+.3));R.cnt.style.left=(sx+(n.sayac_dx??30))+'px';R.cnt.style.top=(sy+(n.sayac_dy??-80))+'px';R.cnt.textContent=fmt((n.km||0)*k)+' km';}
-    if(R.ad){const ap=n.ad_nokta?ekr(...n._ad):[sx,sy];R.ad.style.left=(ap[0]+(n.ad_dx??24))+'px';R.ad.style.top=(ap[1]+(n.ad_dy??10))+'px';R.ad.style.opacity=clamp(p(t,(n.bas||0)+.2,(n.bas||0)+.6));}});
-  r.pins.forEach(P=>{const [x,y]=ekr(...P.m._xy);P.el.style.left=x+'px';P.el.style.top=y+'px';P.el.style.opacity=(t>=P.m.t?1:0)*(1-p(t,P.m.bitis??1e9,(P.m.bitis??1e9)+.25));
-    popIn(P.el.querySelector('.dt'),t,P.m.t,.3);popIn(P.el.querySelector('.pp'),t,P.m.t+.08,.38);});
-  enter(r.hd,t,.15,.5);},
- olaylar(s){return [...(s.nehirler||[]).map(n=>({t:n.bas||0,ses:'cizgi',sure:n.sure||3})),...(s.isaretler||[]).map(m=>({t:m.t,ses:'pop'}))]}},
-
-// Uzunluk yarışı: nehirler dalgalı şeritler hâlinde uzar, sayaç başta, kazanan kupa alır.
-// alanlar: kicker, baslik, satirlar[{ad,km,renk,ek_km,ek_t,ek_etiket}], kazanan, kazanan_t, rozet_metin, kaynak, sure
-yaris:{build(s){
-  const k=$(`<div class="abs kicker acc" style="left:160px;top:120px;font-size:34px;font-weight:700">${esc((s.kicker||'').toLocaleUpperCase('tr'))}</div>`);
-  const h=$(`<div class="abs head" style="left:156px;top:168px;font-size:86px">${esc(s.baslik||'')}</div>`);content.append(k,h);
-  const rows=s.satirlar||[];const max=Math.max(...rows.map(x=>x.km+(x.ek_km||0)))*1.04;const W=1200,X0=170;
-  const els=rows.map((x,i)=>{const y=430+i*250;const renk=x.renk||'#E8A33D';
-    const row=$(`<div class="abs" style="left:0;top:0;width:1920px;height:1080px">
-      <div class="abs ad" style="left:${X0}px;top:${y-92}px;font-size:56px;font-weight:800">${esc(x.ad)}</div>
-      <svg class="abs" style="left:0;top:${y-40}px" width="1920" height="80"><path class="ws" fill="none" stroke="${renk}" stroke-width="16" stroke-linecap="round"/><path class="ex" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 26"/></svg>
-      <div class="abs hd" style="left:0;top:${y-15}px;width:30px;height:30px;border-radius:15px;background:#fff;box-shadow:0 0 0 7px ${renk}77,0 0 30px ${renk}"></div>
-      <div class="abs v" style="left:0;top:${y-100}px;font-size:58px;font-weight:800"></div>
-      <div class="abs exl" style="left:0;top:${y+38}px;opacity:0"><div class="pp" style="transform-origin:0 0;background:#fff;color:#0C0F14;font-weight:800;font-size:34px;padding:6px 18px;border-radius:12px">${esc(x.ek_etiket||'')}</div></div>
-      <div class="abs kp" style="left:0;top:${y-170}px;opacity:0">${rozet('kupa',120)}</div></div>`);
-    content.append(row);return {x,row,y,renk}});
-  const fin=$(`<div class="abs" style="left:${X0+W+10}px;top:300px;width:6px;height:${rows.length*250+40}px;background:repeating-linear-gradient(#fff 0 18px,#0C0F14 18px 36px);opacity:.0"></div>`);content.append(fin);
-  const rz=s.rozet_metin?$(`<div class="abs" style="left:960px;top:960px;width:0;height:0"><div class="pp" style="position:absolute;left:-400px;top:-50px;width:800px;text-align:center;font-size:52px;font-weight:900;color:#0C0F14;background:var(--acc);border-radius:18px;padding:12px 0;transform-origin:50% 50%">${esc(s.rozet_metin)}</div></div>`):null;if(rz)content.append(rz);
-  const src=s.kaynak?$(`<div class="abs src" style="left:160px;top:1010px;font-size:24px">Kaynak: ${esc(s.kaynak)}</div>`):null;if(src)content.append(src);
-  return {k,h,els,max,W,X0,fin,rz,src}},
- render(r,t,s){enter(r.k,t,.05,.4);enter(r.h,t,.12,.45);enter(r.src,t,1);const sure=s.sure||2.6;
-  r.els.forEach((E,i)=>{const x=E.x;const a=.5+i*.12;const k=eio(p(t,a,a+sure));
-    const ek=x.ek_km?eio(p(t,x.ek_t,x.ek_t+1.1)):0;const km=x.km*k+(x.ek_km||0)*ek;const w=r.W*km/r.max;const wb=r.W*(x.km*k)/r.max;
-    const yol=(L)=>{let d='';for(let q=0;q<=L;q+=6){const yy=40+Math.sin((q/90)+i*1.3)*9;d+=(q?'L':'M')+(r.X0+q).toFixed(1)+' '+yy.toFixed(1)}return d||`M${r.X0} 40`};
-    E.row.querySelector('.ws').setAttribute('d',yol(wb));
-    if(x.ek_km){const L0=wb,L1=w;let d='';for(let q=L0;q<=L1;q+=6){const yy=40+Math.sin((q/90)+i*1.3)*9;d+=(q===L0?'M':'L')+(r.X0+q).toFixed(1)+' '+yy.toFixed(1)}E.row.querySelector('.ex').setAttribute('d',d);
-      const el=E.row.querySelector('.exl');el.style.left=(r.X0+wb+10)+'px';el.style.opacity=t>=x.ek_t?1:0;popIn(el.querySelector('.pp'),t,x.ek_t+.1);}
-    const hd=E.row.querySelector('.hd');hd.style.left=(r.X0+w-15)+'px';hd.style.top=(E.y-15+Math.sin((w/90)+i*1.3)*9)+'px';hd.style.opacity=t>=a?1:0;
-    const v=E.row.querySelector('.v');v.style.left=(r.X0+w+34)+'px';v.textContent=fmt(km)+' km';v.style.opacity=t>=a?1:0;
-    enter(E.row.querySelector('.ad'),t,a-.3,.35);
-    const kz=s.kazanan_t??(.5+sure+.5);const win=i===s.kazanan;const kp=E.row.querySelector('.kp');
-    if(win){kp.style.left=(r.X0+w+34+v.offsetWidth+24)+'px';kp.style.top=(E.y-131)+'px';kp.style.opacity=t>=kz?1:0;popIn(kp,t,kz,.45);}
-    else E.row.style.opacity=s.kazanan!=null?1-.5*p(t,kz,kz+.4):1;});
-  if(r.rz){r.rz.style.opacity=t>=(s.rozet_t??99)?1:0;popIn(r.rz.querySelector('.pp'),t,s.rozet_t??99,.4);}},
- olaylar(s){const o=[{t:.5,ses:'cizgi',sure:s.sure||2.6}];if(s.kazanan!=null)o.push({t:s.kazanan_t??(.5+(s.sure||2.6)+.5),ses:'hit'});
-  (s.satirlar||[]).forEach(x=>{if(x.ek_km)o.push({t:x.ek_t,ses:'whoosh'})});if(s.rozet_t!=null)o.push({t:s.rozet_t,ses:'pop'});return o}},
+ olaylar(s){return (s.vuruslar||[]).filter(b=>b.ses!==false&&(b.zemin==='acik'||b.ses)).map(b=>({t:b.t,ses:b.ses||'hit'}))}},
 
 // İkon kartları: simgeler sırayla yaylanarak belirir. alanlar: baslik, kicker, maddeler[{ikon,baslik,aciklama}], aralik
 ikonlar:{build(s){
@@ -305,19 +221,26 @@ ikonlar:{build(s){
        <div class="ik">${rozet(it.ikon,170)}</div>
        <div class="wrap" style="margin-top:46px;font-size:50px;font-weight:800;line-height:1.1">${esc(it.baslik)}</div>
        <div class="wrap" style="margin-top:20px;font-size:32px;color:var(--mut);line-height:1.3">${esc(it.aciklama||'')}</div></div>
-      <div class="abs" style="left:${cw/2-30}px;top:-30px"><div class="no" style="width:60px;height:60px;border-radius:30px;background:#fff;color:#0C0F14;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center">${i+1}</div></div></div>`);
+      <div class="abs" style="left:${cw/2-30}px;top:-30px"><div class="no" style="width:60px;height:60px;border-radius:30px;background:#fff;color:var(--bg);font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center">${i+1}</div></div></div>`);
     content.append(c);return c});
   return {h,cards,ws:[...h.querySelectorAll('.word')]}},
  render(r,t,s){wordIn(r.ws,t,.05,.08,.3);const ar=s.aralik||1.1;
   r.cards.forEach((c,i)=>{const a=.7+i*ar;const k=p(t,a,a+.3);c.style.opacity=clamp(k*3);c.style.transform=`translateY(${(1-eo(k))*80}px)`;
     popIn(c.querySelector('.ik'),t,a+.1,.45);popIn(c.querySelector('.no'),t,a+.25,.3);});},
- olaylar(s){return (s.maddeler||[]).map((_,i)=>({t:.7+i*(s.aralik||1.1)+.1,ses:'pop'}))}},
+ olaylar(s){return s.efekt===false?[]:[{t:.8,ses:'pop'}]}},
 });
 
 // Video sahnelerinin üst katmanı: yalnızca etiket + ekler (saydam zemin)
 TYPES._bos={build(s){let lab=null;if(s.etiket){lab=$(`<div class="abs" style="left:140px;bottom:120px;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)"><div style="font-size:30px;font-weight:700;color:var(--acc);letter-spacing:1px">${esc((s.etiket.ust||'').toLocaleUpperCase('tr'))}</div><div style="font-size:64px;font-weight:800;letter-spacing:-1.5px;margin-top:6px">${esc(s.etiket.alt||'')}</div><div class="bar" style="height:6px;width:0;background:var(--acc);border-radius:3px;margin-top:18px"></div></div>`);content.append($(`<div class="abs" style="left:0;right:0;bottom:0;height:380px;background:linear-gradient(transparent,rgba(0,0,0,.6))"></div>`),lab);}
   const src=s.kaynak?$(`<div class="abs src" style="right:60px;bottom:40px;font-size:22px;color:#c8ced6;text-shadow:0 1px 6px #000">${esc(s.kaynak)}</div>`):null;if(src)content.append(src);return {lab,src}},
  render(r,t,s){if(r.lab){enter(r.lab,t,.25,.4);r.lab.querySelector('.bar').style.width=(220*eo(p(t,.45,.9)))+'px';}enter(r.src,t,.5);}};
+// Kanal profili teması: render.js kanal.json'daki renkleri ve yazı tipini buraya uygular.
+function temaUygula(t){if(!t)return;const r=document.documentElement.style;
+  const m={zemin:'--bg',metin:'--fg',vurgu:'--acc',ikincil:'--mut',kart:'--card',cizgi:'--line'};
+  for(const k in m)if(t[k])r.setProperty(m[k],t[k]);
+  if(t.font)document.getElementById('stage').style.fontFamily=t.font;
+  if(t.grain!=null)document.getElementById('grain').style.opacity=t.grain;
+  if(t.vurgu)document.getElementById('glow').style.background=`radial-gradient(ellipse at 30% 40%,${t.vurgu}1A,transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(70,90,120,.18),transparent 60%)`;}
 let cur=null,refs=null,ekRefs=[];
 const flash=document.getElementById('flash');
 function setOverlay(on){window.OVERLAY=on;document.body.style.background=on?'transparent':'';document.documentElement.style.background=on?'transparent':'';
@@ -334,7 +257,7 @@ function sahneOlaylari(s){const o=[];const T=TYPES[s.tip];if(T&&T.olaylar)o.push
   if(s.gecis&&s.gecis!=='yok')o.push({t:0,ses:s.gecis==='flas'?'flas':'whoosh'});return o;}
 function renderAt(t){const tip=cur._overlay?'_bos':cur.tip;TYPES[tip].render(refs,t,cur);eklerCiz(ekRefs,t);
   const f=Math.floor(t*30);document.getElementById('grain').style.transform=`translate(${(f*37)%200-100}px,${(f*53)%200-100}px)`;
-  let sc=cur.tip==='foto'||cur.tip==='harita'||cur.tip==='kinetik'?1:1+.02*t/cur.dur,tx=0,blur=0;
+  let sc=cur.tip==='foto'||cur.tip==='kinetik'?1:1+.02*t/cur.dur,tx=0,blur=0;
   const g=cur.gecis||'yok';
   if(g==='punch'){const k=eo(p(t,0,.28));sc*=1+.22*(1-k);blur=(1-k)*8;}
   if(g==='kaydir'){const k=eo(p(t,0,.26));tx=(1-k)*1920*.6;blur=(1-k)*14;}

@@ -20,44 +20,16 @@ function probeDur(f) {
   return parseFloat(r.stdout) || 0;
 }
 
-// ---------------- Harita geometrisi (d3-geo + Natural Earth / world-atlas) ----------------
-let GEO = null;
-function geo() {
-  if (GEO) return GEO;
-  const d3 = require('d3-geo'), topo = require('topojson-client');
-  const land = require('world-atlas/land-50m.json'), ctr = require('world-atlas/countries-50m.json');
-  const proj = d3.geoMercator().scale(1000).translate([0, 0]);
-  const pth = d3.geoPath(proj).digits(1);
-  GEO = { proj, kara: pth(topo.feature(land, land.objects.land)), sinir: pth(topo.mesh(ctr, ctr.objects.countries, (a, b) => a !== b)) };
-  return GEO;
-}
-function smooth(pts, n = 8) { // Catmull-Rom ile yumuşatma
-  if (pts.length < 3) return pts;
-  const out = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-    for (let k = 0; k < n; k++) {
-      const t = k / n, t2 = t * t, t3 = t2 * t;
-      out.push([0, 1].map(j => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
-    }
+// ---------------- Kanal profili ----------------
+// Proje klasöründen yukarı doğru ilk kanal.json bulunur (kanallar/<kanal>/kanal.json).
+function kanalBul(dir) {
+  let d = dir;
+  for (let i = 0; i < 4; i++) {
+    const f = path.join(d, 'kanal.json');
+    if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
+    d = path.dirname(d);
   }
-  out.push(pts[pts.length - 1]);
-  return out;
-}
-function haritaHazirla(s) {
-  const G = geo(), P = ll => G.proj(ll);
-  const kam = (s.kamera || [{ t: 0, bbox: [-20, -40, 55, 40] }]).map(k => {
-    const [lon0, lat0, lon1, lat1] = k.bbox;
-    const [x0, y1] = P([lon0, lat0]), [x1, y0] = P([lon1, lat1]);
-    let w = x1 - x0, h = y1 - y0; const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    if (w / h < 16 / 9) w = h * 16 / 9; else h = w * 9 / 16;
-    return { t: k.t || 0, vb: [cx - w / 2, cy - h / 2, w, h] };
-  });
-  return {
-    ...s, _kara: G.kara, _sinir: G.sinir, _kam: kam,
-    nehirler: (s.nehirler || []).map(n => ({ ...n, _pts: smooth(n.noktalar.map(P)), _ad: n.ad_nokta ? P(n.ad_nokta) : null })),
-    isaretler: (s.isaretler || []).map(m => ({ ...m, _xy: P([m.lon, m.lat]) })),
-  };
+  return null;
 }
 
 function resolveMedia(s, dir) { // göreli dosya yollarını file:// adresine çevirir
@@ -67,7 +39,6 @@ function resolveMedia(s, dir) { // göreli dosya yollarını file:// adresine ç
     if (!fs.existsSync(abs)) throw new Error(`Dosya yok: ${abs}`);
     out[k] = 'file://' + abs;
   }
-  if (out.tip === 'harita') out = haritaHazirla(out);
   return out;
 }
 
@@ -103,6 +74,7 @@ function videoFiltre(s) {
 }
 const katmanGerekli = s => !!(s.etiket || (s.ekler && s.ekler.length) || s.kaynak);
 async function renderVideoScene(page, s, dir, tmp) {
+  if (s.dur > (s.max_klip || 6)) console.warn(`UYARI: video sahnesi ${s.dur} sn; hak talebi riskini azaltmak için tek klip ${s.max_klip || 6} sn'yi geçmemeli (gerekirse max_klip ile bilinçli olarak artır).`);
   const src = path.resolve(dir, s.dosya);
   if (!fs.existsSync(src)) throw new Error(`Video yok: ${src}`);
   const inp = ['-stream_loop', '-1', '-ss', String(s.bas || 0), '-i', src];
@@ -143,6 +115,18 @@ function sesUret(tip, sure = 0) {
   }
   return a;
 }
+// Efekt politikası: seyrek ve kısık. Öncelik: hit > flas/whoosh > pop > diğerleri.
+// Aynı anda/peş peşe gelen efektlerden yalnızca en önemlisi çalar.
+const EFEKT_SEVIYE = { kapali: 0, az: 0.32, orta: 0.5 };
+const EFEKT_ARALIK = { az: 2.5, orta: 1.4 };
+const ONCELIK = { hit: 4, flas: 3, whoosh: 3, pop: 2, tik: 1, cizgi: 1 };
+function efektSeyrelt(olaylar, seviye) {
+  const aralik = EFEKT_ARALIK[seviye] ?? 2.5;
+  const sirali = [...olaylar].sort((a, b) => (ONCELIK[b.ses] || 0) - (ONCELIK[a.ses] || 0) || a.t - b.t);
+  const secilen = [];
+  for (const o of sirali) if (!secilen.some(x => Math.abs(x.t - o.t) < aralik)) secilen.push(o);
+  return secilen.sort((a, b) => a.t - b.t);
+}
 function sesIzi(olaylar, total, out) {
   const n = Math.ceil(total * SR), L = new Float32Array(n), Rr = new Float32Array(n);
   const cache = {};
@@ -161,7 +145,7 @@ function sesIzi(olaylar, total, out) {
   fs.writeFileSync(out, b);
 }
 
-function mixAudio(dir, video, total, out, sfx) {
+function mixAudio(dir, video, total, out, sfx, efektSeviye = 0.32) {
   const find = base => ['.mp3', '.wav', '.m4a', '.ogg'].map(e => path.join(dir, base + e)).find(fs.existsSync);
   const ses = find('ses'), muzik = find('muzik');
   const args = ['-i', video]; const parts = []; const labels = []; let idx = 1;
@@ -171,7 +155,7 @@ function mixAudio(dir, video, total, out, sfx) {
     parts.push(ses ? `[${idx}:a]aresample=${SR},volume=0.22[m0];[m0][vk]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=500[m]` : `[${idx}:a]aresample=${SR},volume=0.35[m]`);
     labels.push('[m]'); idx++;
   } else if (ses) parts.push('[vk]anullsink');
-  if (sfx) { args.push('-i', sfx); parts.push(`[${idx}:a]volume=${ses ? 0.4 : 0.6}[s]`); labels.push('[s]'); idx++; }
+  if (sfx) { args.push('-i', sfx); parts.push(`[${idx}:a]volume=${(ses ? efektSeviye * 0.7 : efektSeviye).toFixed(2)}[s]`); labels.push('[s]'); idx++; }
   let filter;
   if (!labels.length) { args.push('-f', 'lavfi', '-t', String(total), '-i', `anullsrc=r=${SR}:cl=stereo`); filter = '[1:a]anull[a]'; }
   else filter = parts.join(';') + ';' + labels.join('') + `amix=inputs=${labels.length}:duration=longest:normalize=0,atrim=0:${total},afade=t=out:st=${Math.max(0, total - 1.5)}:d=1.5,alimiter=limit=0.8[a]`;
@@ -184,7 +168,7 @@ function writeCredits(dir) {
   if (!fs.existsSync(f)) return null;
   const list = JSON.parse(fs.readFileSync(f, 'utf8'));
   const lines = list.map(c => `- ${c.baslik || c.dosya} · ${c.yazar || 'bilinmiyor'} · ${c.lisans} · ${c.kaynak_sayfa}`);
-  const txt = 'Görsel ve video kaynakları:\n' + lines.join('\n') + '\nHarita verisi: Natural Earth (kamu malı)\n';
+  const txt = 'Görsel ve video kaynakları:\n' + lines.join('\n') + '\n';
   fs.writeFileSync(path.join(dir, 'cikti', 'aciklama-kaynakca.txt'), txt);
   return lines.length;
 }
@@ -200,6 +184,9 @@ function writeCredits(dir) {
   page.on('pageerror', e => console.error('Sayfa hatası:', e.message));
   await page.goto('file://' + path.join(__dirname, 'index.html'));
   await page.evaluate(() => document.fonts.ready);
+  const kanal = kanalBul(dir);
+  if (kanal && kanal.tema) await page.evaluate(t => temaUygula(t), kanal.tema);
+  const efektAyar = (kanal && kanal.efekt_sesi) || spec.efekt_sesi || 'az';
 
   if (mode === 'onizleme') {
     const i = +rest[0]; const s = resolveMedia(scenes[i], dir);
@@ -248,11 +235,13 @@ function writeCredits(dir) {
     ff(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', joined]);
     const total = probeDur(joined);
     let sfx = null;
-    if (spec.efekt_sesi !== false && olaylar.length) { sfx = path.join(outDir, 'efektler.wav'); sesIzi(olaylar, total, sfx); }
+    const seviye = efektAyar === false ? 'kapali' : efektAyar;
+    const secilen = EFEKT_SEVIYE[seviye] ? efektSeyrelt(olaylar, seviye) : [];
+    if (secilen.length) { sfx = path.join(outDir, 'efektler.wav'); sesIzi(secilen, total, sfx); }
     const out = path.join(dir, 'cikti', spec.cikti_adi || 'video.mp4');
-    const a = mixAudio(dir, joined, total, out, sfx);
+    const a = mixAudio(dir, joined, total, out, sfx, EFEKT_SEVIYE[seviye] || 0);
     const c = writeCredits(dir);
-    console.log(`BİTTİ: ${out} · ${total.toFixed(1)} sn · ses:${a.ses ? 'var' : 'yok'} müzik:${a.muzik ? 'var' : 'yok'} efekt:${a.sfx ? olaylar.length + ' olay' : 'yok'} · kaynakça:${c ?? 'yok'}`);
+    console.log(`BİTTİ: ${out} · ${total.toFixed(1)} sn · ses:${a.ses ? 'var' : 'yok'} müzik:${a.muzik ? 'var' : 'yok'} efekt:${a.sfx ? (secilen.length + '/' + olaylar.length + ' olay') : 'yok'} · kaynakça:${c ?? 'yok'}`);
   }
   await browser.close();
 })().catch(e => { console.error('HATA:', e.message); process.exit(1); });

@@ -1,11 +1,14 @@
 # Bu depo için çalışma kuralları
 
-- Video üretirken yüklü skill yerine bu depodaki `skill/video-uretim/` sürümünü kullan (daha yeni: kinetik, harita, yaris, ikonlar, ekler, geçişler, ses efektleri). Önce `skill/video-uretim/SKILL.md`'yi oku ve oradaki iş akışını izle.
-- İlk iş: `cd skill/video-uretim/motor && npm install`.
+- Video üretirken yüklü skill yerine bu depodaki `skill/video-uretim/` sürümünü kullan. Önce `skill/video-uretim/SKILL.md`'yi oku ve oradaki iş akışını izle. Motor ek kurulum istemez.
 - Kullanıcı Türkçe konuşur; yanıtlar Türkçe, kısa ve teknik olmayan dille.
-- Kurgu tarzı: seri, akıcı, hareketli. Sahne 2–4 sn; uzun durağan fotoğraf sahnesi yok.
-- Teknik Bankası (montaj kararları): https://claude.ai/artifact/RcBrdbvkQgR87GhAk6YMSD — Yasaklar'daki teknikler kullanılmaz.
-- Görsel üretimi: Flow bağlayıcısı varsa arşivde karşılığı olmayan sahneler için kullanılabilir; tarihî canlandırmalarda ekranda "Canlandırma" etiketi zorunlu, kaynakçada belirtilir.
-- Lisans: yalnızca kamu malı, CC0, CC BY (atıfla), Pexels, Pixabay. BY-SA ve lisansı belirsiz dosyalar kullanıcı onayı olmadan kullanılmaz.
-- Her proje `projeler/<kisa-ad>/` altına; `sahneler.json`, `kaynakca.json`, `medya/` depoya girer. Bitmiş MP4 girmez.
+- Skill nişten bağımsızdır. Renk, yazı tipi, ses, tempo, efekt seviyesi ve kanala özel sahneler `kanallar/<kanal>/kanal.json`'dan gelir. Kanal profili yoksa ya da eksikse, üretime başlamadan kullanıcıya sor.
+- Netleşmemiş her konuda başlamadan önce kullanıcıya sor; eksik bilgiyi iste.
+- Kurgu tarzı: seri, akıcı, hareketli. Uzun durağan sahne yok.
+- Teknik Bankası (montaj kararları): https://claude.ai/artifact/RcBrdbvkQgR87GhAk6YMSD. Yasaklar'daki teknikler kullanılmaz.
+- Ses: kanal profilindeki ElevenLabs sesi; kullanıcı kanal başında seçer, değiştirilmez. Efekt sesleri seyrek ve kısık.
+- Görsel: önce ElevenLabs ile kendi üretimimiz, sonra kamu malı/CC0 arşiv, sonra CC BY. Üretilen görsellere etiket zorunlu değil; kaynakçada iç kayıt tutulur.
+- Lisans: kamu malı, CC0, CC BY (atıfla), Pexels, Pixabay. BY-SA ve lisansı belirsiz dosyalar kullanıcı onayı olmadan kullanılmaz. Hak talebi (Content ID) riskli malzeme kullanılmaz; kaçınılmazsa klip başına en fazla 6 sn, sessiz, dönüştürücü.
+- Yapı: `kanallar/<kanal>/kanal.json` ve `kanallar/<kanal>/projeler/<video>/` (`sahneler.json`, `kaynakca.json`, `medya/`, seslendirme metni). Bitmiş MP4 depoya girmez.
+- Depoya kayıt yalnızca kullanıcı videoyu onayladıktan sonra yapılır.
 - Videoyu kullanıcıya SendUserFile ile gönder; kartı tıklayarak açacağını belirt.

@@ -1,26 +1,21 @@
 # Video Üretim
 
-YouTube belgesel kanalı için video üretim hattı: gerçek arşiv görüntüleri + kodla çizilen hareketli grafikler → 1080p MP4. Claude Code bulut oturumunda çalışır.
+Nişten bağımsız YouTube video üretim hattı: kanal profili (tema, ses, tempo) + ElevenLabs seslendirme ve görsel üretimi + kamu malı arşiv görüntüleri + kodla çizilen hareketli grafikler → 1080p MP4. Claude Code bulut oturumunda çalışır.
 
 ## İçerik
 
-- `skill/video-uretim/` — `video-uretim` skill'inin güncel sürümü (motor, arşiv arama betiği, sahne tipleri belgesi).
-- `projeler/<ad>/` — her videonun `sahneler.json` dosyası, kaynakçası ve kullanılan medya. Bitmiş MP4'ler depoya girmez.
+- `skill/video-uretim/`: skill'in güncel sürümü (motor, arşiv arama betiği, belgeler, şablonlar).
+- `kanallar/<kanal>/kanal.json`: kanalın kimliği (renkler, yazı tipi, ses, tempo, efekt seviyesi, kanala özel sahneler).
+- `kanallar/<kanal>/projeler/<video>/`: her videonun `sahneler.json`, kaynakça ve medyası. Yalnızca onaylanan videolar kaydedilir; MP4'ler depoya girmez.
 
 ## Hızlı başlangıç
 
 ```bash
-cd skill/video-uretim/motor && npm install
+cp skill/video-uretim/ornek/kanal.json kanallar/<kanal>/kanal.json
 ```
 
 ```bash
-node skill/video-uretim/motor/render.js render projeler/en-uzun-nehir
+node skill/video-uretim/motor/render.js render kanallar/<kanal>/projeler/<video>
 ```
 
-Sahne tipleri ve alanlar: `skill/video-uretim/references/sahne-tipleri.md`.
-
-## Projeler
-
-| Proje | Süre | Not |
-|---|---|---|
-| `en-uzun-nehir` | 75 sn | Nil mi Amazon mu? Test videosu (v2: hızlı kurgu, harita, yarış, ikonlar). `sahneler_v1.json` ilk, durağan sürüm. |
+Ayrıntılar: `skill/video-uretim/SKILL.md`.
