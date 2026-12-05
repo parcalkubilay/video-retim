@@ -23,17 +23,21 @@ Motor: grafik sahneler `motor/index.html` içinde Chromium'da kare kare çizilir
 
 ## 2. Kurgu prensipleri
 
-- **Seri ve akıcı:** Anlatımın ritmine göre kes. Bir görüntü, söylenen şey bitince değişir; aynı görüntüde uzun süre bekleme. Kanal profilindeki `tempo` esastır (varsayılan sahne 2–4 sn, bilgi sahnesi en fazla 6–7 sn).
-- **Her sahnede bir hareket:** Kamera hareketi, beliren öğe, kelime vuruşu, çizilen grafik ya da video. Tamamen durağan kare yok.
-- **Görüntü anlatılanı göstersin:** Her cümle için "izleyici şu an ne görmeli?" sorusunu sor. Söylenen sayı ekranda sayıya, karşılaştırma görsel karşılaştırmaya, yer haritaya ya da o yerin görüntüsüne dönüşsün.
-- **Çeşitlilik:** Aynı sahne tipi art arda en fazla 2 kez. Gerçek ya da üretilmiş görüntü ile grafik dönüşümlü gelsin.
-- **Okunabilirlik:** Ekranda bir anda tek fikir. Yazı kısa, büyük, en az 2 sn ekranda. Vurgu rengi yalnızca önemli kelimede.
-- **Kanala özel sahneler:** Konsepte özel görselleştirmeler (harita, zaman çizelgesi, karşılaştırma yarışı vb.) kanal kurulurken birlikte tasarlanır ve motora o kanal için eklenir (`references/sahne-tipleri.md` → "Yeni tip eklemek"). Bir kanalın özel sahnesini başka kanala taşıma.
+- **Sakin ama canlı tempo:** Arka plandaki görüntü (video ya da fotoğraf) **4–8 sn** ekranda kalır; kanal profilindeki `tempo` esastır. Canlılık hızlı kesmeden değil, **görüntünün üstünde sırayla beliren yazı ve kartlardan** gelir (bir öğe aynı anda değil, cümle ilerledikçe gelir). Saniyede bir kesme yapılmaz.
+- **Yazı görüntüyle birlikte:** Yazı varsayılan olarak oynayan bir görüntünün üstünde ya da yanında, **bir kabın içinde** durur: cam kart, alt bant, yan panel (görüntü bir yanda çerçevede, yazı diğer yanda), kaydırmalı kart dizisi, madde kartı, konuşma balonu. Okunurluk için görüntünün bir kısmı karartılır ya da arka plan yumuşakça bulanıklaşır; görüntü oynamaya devam eder.
+- **Okundukça yanan yazı:** Seslendirmede okunan kelime soluktan parlağa geçer ve hafifçe büyür; vurgulu kelime vurgu rengine döner. Zamanlar seslendirmenin kelime zamanlarından alınır.
+- **Üç yazı türü:** (1) bilgi yazısı: kap içinde, okundukça yanar; (2) sahnenin parçası yazı: mektup, tabela, ekran gibi görüntünün içinde (`mektup` sahnesi); (3) vurgu yazısı: önemli anda `giris:"pop"` ile %70→%110→%100 büyüyerek gelir. Sarsıntı hiçbirinde yok.
+- **Tek başına yazı nadirdir:** Düz zeminde tek başına yazı yalnızca bir soru ya da videonun en önemli vurgusu için kullanılır (video başına birkaç kez).
+- **Sarsıntı ve titreme yok:** Ekran sarsıntısı, titreyen ya da sallanan yazı, çarparak gelen yazı kullanılmaz; motor bunları desteklemez. Girişler yumuşak: belirme, hafif kayma, hafif büyüme.
+- **Görüntü anlatılanı göstersin:** Her cümle için "izleyici şu an ne görmeli?" sorusunu sor. Yazı söyleneni kelimesi kelimesine tekrar etmek zorunda değil; anahtar bilgiyi (sayı, isim, yer, sonuç) taşır.
+- **Okunabilirlik:** Ekranda bir anda tek fikir. Yazı en az 2 sn ekranda. Vurgu rengi yalnızca önemli kelimede.
+- **Kanala özel sahneler:** Konsepte özel görselleştirmeler (harita, zaman çizelgesi, karşılaştırma vb.) kanal kurulurken birlikte tasarlanır ve motora o kanal için eklenir (`references/sahne-tipleri.md` → "Yeni tip eklemek").
 
 ## 3. Ses
 
 - **Seslendirme:** Kanal profilindeki ElevenLabs sesiyle (`references/seslendirme.md`). Ses seçimini kullanıcı kanal kurulurken yapar; değiştirme.
 - **Zamanlama:** Seslendirme önce üretilir, kelime zamanları çıkarılır, sahneler buna göre kesilir. Kelime vuruşları söylendiği anda ekrana gelir.
+- **Ses tasarımı (hikâye/sinematik kanallar):** Katmanlı kurulur: ortam sesi (rüzgâr, dalga, liman) sahne boyunca alçak seviyede; görünen eyleme denk gelen efekt (kibrit, cam kırılması, kâğıt, ateş); geçişte whoosh, gerilimde riser, doruk anında impact. Efektler ElevenLabs ile üretilir, `ses_katmani` ile tam saniyesine konur, sonra seviyelenir (seslendirmenin altında kalır).
 - **Efektler yerinde ve az:** Efekt yalnızca anlamlı anlarda çalar: bölüm geçişi, ters köşe, önemli bir rakam. Her geçişte, her ikonda efekt yok. Motor efektleri otomatik seyreltir (en az 2,5 sn aralık) ve normalden kısık karıştırır; seslendirme varken daha da kısar. Seviye kanal profilinde: `kapali` / `az` (varsayılan) / `orta`.
 - Claude sesi duyamaz: seviyeyi ölç (`volumedetect`), son dinlemeyi kullanıcıya bırak ve bunu söyle.
 
@@ -68,7 +72,7 @@ Arşivden her seçimde **kolajı aç ve bak** (Read): doğru kişi, yer, dönem 
 
 ## Dosyalar
 
-- `motor/index.html`: temel sahne tipleri, ekler katmanı (beliren ikon/etiket/ok/daire/sayı), geçişler, kanal teması
+- `motor/index.html`: temel sahne tipleri, yazı kapları (kart, alt bant, kaydırmalı kartlar, maddeler, balon, perde; okundukça yanan yazı), ekler (ikon/etiket/ok/daire/sayı), geçişler, kanal teması
 - `motor/render.js`: önizleme, render, video kesme + üst katman, kanal profili okuma, seyrek/kısık efekt sentezi, ses karıştırma, kaynakça
 - `scripts/arsiv_ara.py`: Wikimedia, LOC, NASA, Internet Archive, Pexels, Pixabay araması + lisans filtresi + indirme (Wikimedia hız sınırına dayanıklı)
 - `references/kanal-profili.md`: kanal profili alanları ve kanal kurulumu

@@ -10,9 +10,9 @@ Aşağıdakileri **kullanıcıya sor**, tahmin etme. Eksik kalan alanları açı
 |---|---|---|
 | `ad`, `nis`, `hedef_kitle`, `dil` | Kanalın kimliği | Kullanıcı |
 | `anlatim_tonu`, `video_suresi` | Anlatım dili ve ortalama süre | Kullanıcı (Claude önerebilir) |
-| `tema` | Zemin, metin, vurgu, ikincil, kart, çizgi renkleri; `font`; `grain` (film dokusu 0–0.15) | Kullanıcı onaylar; Claude 2–3 örnek kare gösterebilir |
+| `tema` | Zemin, metin, vurgu, ikincil, kart, çizgi renkleri; `font`; `grain` (film dokusu 0–0.15); `fontlar`: kanal klasöründeki yazı tipi dosyaları `[{"ad":"Caveat","dosya":"fontlar/caveat.woff2","agirlik":400,"aralik":"U+0100-024F"}]` (el yazısı vb.; npm `@fontsource/<ad>` paketinden alınabilir, Türkçe için latin + latin-ext) | Kullanıcı onaylar; Claude 2–3 örnek kare gösterebilir |
 | `ses` | ElevenLabs `voice_id`, `model_id`, telaffuz notları | **Kullanıcı seçer ve sabitler** |
-| `tempo` | Sahne süresi aralığı, bilgi sahnesi üst sınırı | Kullanıcı (varsayılan 2–4 sn / 7 sn) |
+| `tempo` | Arka plan görüntüsünün ekranda kalma aralığı, yazının en kısa süresi | Kullanıcı (varsayılan 4–8 sn / 2 sn) |
 | `efekt_sesi` | `kapali` / `az` / `orta` | Kullanıcı (varsayılan `az`) |
 | `gorsel_kaynak.uretim_stili` | Üretilen görsellerin ortak stil tarifi | Birlikte; örnek görselle onaylanır |
 | `altyazi`, `intro_outro` | Ekrana gömülü altyazı, açılış/kapanış | Kullanıcı |

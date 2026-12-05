@@ -26,7 +26,11 @@ function kanalBul(dir) {
   let d = dir;
   for (let i = 0; i < 4; i++) {
     const f = path.join(d, 'kanal.json');
-    if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (fs.existsSync(f)) { // tema.fontlar dosya yolları kanal klasörüne göredir
+      const k = JSON.parse(fs.readFileSync(f, 'utf8'));
+      for (const fo of (k.tema && k.tema.fontlar) || []) if (!/^(file|https?):/.test(fo.dosya)) fo.dosya = 'file://' + path.resolve(d, fo.dosya);
+      return k;
+    }
     d = path.dirname(d);
   }
   return null;
@@ -63,18 +67,27 @@ async function renderBrowserScene(page, s, tmp) {
 
 // Arşiv videosu: kırp, hızlandır, isteğe bağlı yakınlaştır; sert kesme (karartma yalnızca istenirse);
 // etiket/ekler/kaynak varsa Chromium'da saydam katman çizilip videonun üstüne bindirilir.
+// Yan yerleşim ölçüleri index.html'deki yanKutu ile aynıdır.
+let ZEMIN = '#0C0F14';
+const yanKutu = s => (!s.yerlesim || !String(s.yerlesim).startsWith('yan')) ? null : { x: s.yerlesim === 'yan-sol' ? 100 : 740, y: 150, w: 1080, h: 780 };
 function videoFiltre(s) {
-  const d = s.dur, z = s.yakinlik || 1, hiz = s.hiz || 1;
-  const f = [`setpts=(PTS-STARTPTS)/${hiz}`, `scale=${Math.round(1920 * z)}:${Math.round(1080 * z)}:force_original_aspect_ratio=increase`, 'crop=1920:1080', `fps=${FPS}`,
+  const d = s.dur, z = s.yakinlik || 1, hiz = s.hiz || 1, Y = yanKutu(s);
+  const W = Y ? Y.w : 1920, H = Y ? Y.h : 1080;
+  const f = [`setpts=(PTS-STARTPTS)/${hiz}`, `scale=${Math.round(W * z)}:${Math.round(H * z)}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, `fps=${FPS}`,
     `eq=brightness=${s.parlaklik ?? -0.02}:saturation=${s.doygunluk ?? 0.95}:contrast=${s.kontrast ?? 1.04}`];
+  if (s.bulanik) { // arka plan yumuşakça bulanıklaşıp kararır; video oynamaya devam eder
+    const b = s.bulanik === true ? {} : s.bulanik, t0 = b.t ?? 0.5, sure = b.sure ?? 0.8, k = `min(1,max(0,(T-${t0})/${sure}))`;
+    f.push(`split[bz1][bz2];[bz2]boxblur=${b.guc ?? 20}:2,eq=brightness=${-(b.karart ?? 0.2)}[bz3];[bz1][bz3]blend=all_expr='A*(1-${k})+B*${k}'`);
+  }
+  if (Y) f.push(`pad=1920:1080:${Y.x}:${Y.y}:color=${ZEMIN}`);
   if (s.gecis === 'flas') f.push('fade=t=in:st=0:d=0.22:color=white');
   if (s.giris_karartma) f.push('fade=t=in:st=0:d=0.5');
   if (s.son_karartma) f.push(`fade=t=out:st=${(d - 0.8).toFixed(2)}:d=0.8`);
   return f.join(',');
 }
-const katmanGerekli = s => !!(s.etiket || (s.ekler && s.ekler.length) || s.kaynak);
+const katmanGerekli = s => !!(s.etiket || (s.ekler && s.ekler.length) || s.kaynak || yanKutu(s));
 async function renderVideoScene(page, s, dir, tmp) {
-  if (s.dur > (s.max_klip || 6)) console.warn(`UYARI: video sahnesi ${s.dur} sn; hak talebi riskini azaltmak için tek klip ${s.max_klip || 6} sn'yi geçmemeli (gerekirse max_klip ile bilinçli olarak artır).`);
+  if (s.riskli && s.dur > (s.max_klip || 6)) console.warn(`UYARI: hak talebi riskli video sahnesi ${s.dur} sn; tek klip ${s.max_klip || 6} sn'yi geçmemeli.`);
   const src = path.resolve(dir, s.dosya);
   if (!fs.existsSync(src)) throw new Error(`Video yok: ${src}`);
   const inp = ['-stream_loop', '-1', '-ss', String(s.bas || 0), '-i', src];
@@ -145,7 +158,20 @@ function sesIzi(olaylar, total, out) {
   fs.writeFileSync(out, b);
 }
 
-function mixAudio(dir, video, total, out, sfx, efektSeviye = 0.32) {
+// Ses tasarımı katmanı (sahneler.json → ses_katmani): gerçek efekt/ortam sesi dosyaları, videonun mutlak saniyesine yerleştirilir.
+// {dosya, t, db (varsayılan -18), bas (dosya içi başlangıç), sure, giris, cikis}. Ortam sesleri -24…-30 dB, vurgu efektleri -12…-18 dB.
+function sesKatmani(dir, liste, total, out) {
+  const args = [], parts = [];
+  liste.forEach((k, i) => {
+    const f = path.resolve(dir, k.dosya); if (!fs.existsSync(f)) throw new Error(`Ses dosyası yok: ${f}`);
+    args.push('-i', f);
+    const sure = k.sure ?? Math.max(0.05, probeDur(f) - (k.bas || 0)), gi = k.giris ?? 0.02, ci = k.cikis ?? Math.min(0.4, sure / 3);
+    parts.push(`[${i}:a]aresample=${SR},aformat=channel_layouts=stereo,atrim=${k.bas || 0}:${(k.bas || 0) + sure},asetpts=PTS-STARTPTS,` +
+      `afade=t=in:d=${gi},afade=t=out:st=${Math.max(0, sure - ci).toFixed(3)}:d=${ci},volume=${k.db ?? -18}dB,adelay=${Math.round(k.t * 1000)}:all=1[k${i}]`);
+  });
+  ff([...args, '-filter_complex', parts.join(';') + ';' + liste.map((_, i) => `[k${i}]`).join('') + `amix=inputs=${liste.length}:duration=longest:normalize=0,apad,atrim=0:${total}[a]`, '-map', '[a]', '-c:a', 'pcm_s16le', out]);
+}
+function mixAudio(dir, video, total, out, sfx, efektSeviye = 0.32, katman = null) {
   const find = base => ['.mp3', '.wav', '.m4a', '.ogg'].map(e => path.join(dir, base + e)).find(fs.existsSync);
   const ses = find('ses'), muzik = find('muzik');
   const args = ['-i', video]; const parts = []; const labels = []; let idx = 1;
@@ -156,9 +182,10 @@ function mixAudio(dir, video, total, out, sfx, efektSeviye = 0.32) {
     labels.push('[m]'); idx++;
   } else if (ses) parts.push('[vk]anullsink');
   if (sfx) { args.push('-i', sfx); parts.push(`[${idx}:a]volume=${(ses ? efektSeviye * 0.7 : efektSeviye).toFixed(2)}[s]`); labels.push('[s]'); idx++; }
+  if (katman) { args.push('-i', katman); parts.push(`[${idx}:a]anull[st]`); labels.push('[st]'); idx++; }
   let filter;
   if (!labels.length) { args.push('-f', 'lavfi', '-t', String(total), '-i', `anullsrc=r=${SR}:cl=stereo`); filter = '[1:a]anull[a]'; }
-  else filter = parts.join(';') + ';' + labels.join('') + `amix=inputs=${labels.length}:duration=longest:normalize=0,atrim=0:${total},afade=t=out:st=${Math.max(0, total - 1.5)}:d=1.5,alimiter=limit=0.8[a]`;
+  else filter = parts.join(';') + ';' + labels.join('') + `amix=inputs=${labels.length}:duration=longest:normalize=0,atrim=0:${total},afade=t=out:st=${Math.max(0, total - 0.5)}:d=0.5,alimiter=limit=0.8:level=false[a]`;
   ff([...args, '-filter_complex', filter, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(total), '-movflags', '+faststart', out]);
   return { ses: !!ses, muzik: !!muzik, sfx: !!sfx };
 }
@@ -185,7 +212,8 @@ function writeCredits(dir) {
   await page.goto('file://' + path.join(__dirname, 'index.html'));
   await page.evaluate(() => document.fonts.ready);
   const kanal = kanalBul(dir);
-  if (kanal && kanal.tema) await page.evaluate(t => temaUygula(t), kanal.tema);
+  if (kanal && kanal.tema) { await page.evaluate(t => temaUygula(t), kanal.tema); await page.evaluate(() => document.fonts.ready); }
+  if (kanal && kanal.tema && kanal.tema.zemin) ZEMIN = kanal.tema.zemin;
   const efektAyar = (kanal && kanal.efekt_sesi) || spec.efekt_sesi || 'az';
 
   if (mode === 'onizleme') {
@@ -239,7 +267,9 @@ function writeCredits(dir) {
     const secilen = EFEKT_SEVIYE[seviye] ? efektSeyrelt(olaylar, seviye) : [];
     if (secilen.length) { sfx = path.join(outDir, 'efektler.wav'); sesIzi(secilen, total, sfx); }
     const out = path.join(dir, 'cikti', spec.cikti_adi || 'video.mp4');
-    const a = mixAudio(dir, joined, total, out, sfx, EFEKT_SEVIYE[seviye] || 0);
+    let katman = null;
+    if (spec.ses_katmani && spec.ses_katmani.length) { katman = path.join(outDir, 'ses-katmani.wav'); sesKatmani(dir, spec.ses_katmani, total, katman); }
+    const a = mixAudio(dir, joined, total, out, sfx, EFEKT_SEVIYE[seviye] || 0, katman);
     const c = writeCredits(dir);
     console.log(`BİTTİ: ${out} · ${total.toFixed(1)} sn · ses:${a.ses ? 'var' : 'yok'} müzik:${a.muzik ? 'var' : 'yok'} efekt:${a.sfx ? (secilen.length + '/' + olaylar.length + ' olay') : 'yok'} · kaynakça:${c ?? 'yok'}`);
   }

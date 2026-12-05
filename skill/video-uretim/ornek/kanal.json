@@ -21,7 +21,7 @@
     "model_id": "eleven_v4",
     "not": "hız, vurgu, telaffuz notları"
   },
-  "tempo": { "sahne_sn": [2, 4], "bilgi_sahnesi_max_sn": 7 },
+  "tempo": { "arka_plan_sn": [4, 8], "yazi_min_sn": 2 },
   "efekt_sesi": "az",
   "gorsel_kaynak": {
     "oncelik": ["kendi üretimimiz (ElevenLabs)", "kamu malı / CC0 arşiv", "CC BY (atıfla)"],
