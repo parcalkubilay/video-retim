@@ -1,0 +1,20 @@
+[
+ {"dosya":"sfx/n_aksam.wav","t":0,"db":-12,"giris":1.0,"cikis":2},
+ {"dosya":"sfx/n_aksam.wav","t":10.5,"sure":6,"db":-12,"giris":1.5,"cikis":1.5},
+ {"dosya":"sfx/n_kagit.wav","t":0.2,"db":-9},
+ {"dosya":"sfx/n_whoosh.wav","t":6.6,"db":-14},
+ {"dosya":"sfx/n_kibrit.wav","t":7.4,"db":-8},
+ {"dosya":"sfx/n_riser.wav","t":12.0,"db":-9},
+ {"dosya":"sfx/n_boom.wav","t":16.0,"db":-7},
+ {"dosya":"sfx/n_firtina.wav","t":15.9,"sure":20,"db":-10,"giris":0.3,"cikis":2.5},
+ {"dosya":"sfx/n_cam.wav","t":19.2,"db":-6},
+ {"dosya":"sfx/n_kibrit.wav","t":30.6,"db":-9},
+ {"dosya":"sfx/n_kibrit.wav","t":32.9,"db":-9},
+ {"dosya":"sfx/n_kagit.wav","t":35.9,"db":-9},
+ {"dosya":"sfx/n_ates.wav","t":44.0,"sure":9,"db":-6,"giris":0.6,"cikis":2.5},
+ {"dosya":"sfx/n_riser.wav","t":47.6,"db":-9},
+ {"dosya":"sfx/n_boom.wav","t":51.25,"db":-8},
+ {"dosya":"sfx/n_whoosh.wav","t":53.3,"db":-14},
+ {"dosya":"sfx/n_liman.wav","t":53.6,"db":-12,"giris":1.5,"cikis":3},
+ {"dosya":"sfx/n_kagit.wav","t":58.1,"db":-11}
+]

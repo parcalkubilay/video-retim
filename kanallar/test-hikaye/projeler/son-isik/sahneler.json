@@ -1,0 +1,952 @@
+{
+ "cikti_adi": "son-isik.mp4",
+ "sahneler": [
+  {
+   "tip": "mektup",
+   "dur": 7.0,
+   "giris_karartma": true,
+   "yon": "zoom-in",
+   "kagitlar": [
+    {
+     "x": 330,
+     "y": 200,
+     "w": 700,
+     "h": 500,
+     "aci": -7,
+     "satirlar": [
+      "Sevgili Nesrin,",
+      "Bu akşam da fenerin",
+      "ışığını gördüm uzaktan..."
+     ],
+     "imza": "— Halil",
+     "boyut": 50,
+     "giris": 0.0
+    },
+    {
+     "x": 880,
+     "y": 260,
+     "w": 720,
+     "h": 520,
+     "aci": 5,
+     "satirlar": [
+      "Canım karım,",
+      "Işığın yandıkça",
+      "yolumu hep bulurum.",
+      "Yakında dönüyorum."
+     ],
+     "boyut": 50,
+     "giris": 0.25,
+     "kurdele": true
+    }
+   ],
+   "ekler": [
+    {
+     "tip": "isik",
+     "t": 0,
+     "x": 1500,
+     "y": 980,
+     "r": 900,
+     "guc": 0.55,
+     "titreme": 0.18,
+     "renk": "255,150,60"
+    },
+    {
+     "tip": "perde",
+     "t": 0,
+     "yon": "alt",
+     "guc": 0.6
+    },
+    {
+     "tip": "kart",
+     "metin": "O gece, Nesrin'in yakabileceği tek bir şey kalmıştı... kırk yıllık mektupları.",
+     "kelimeler": [
+      0.7,
+      0.98,
+      1.58,
+      2.14,
+      2.94,
+      3.18,
+      3.34,
+      3.5,
+      4.86,
+      5.1,
+      5.46
+     ],
+     "t": 0.35,
+     "konum": "orta-alt",
+     "genislik": 1300,
+     "stil": "cam",
+     "vurgu": [
+      "kırk",
+      "yıllık",
+      "mektupları"
+     ],
+     "metin_boyut": 46
+    }
+   ]
+  },
+  {
+   "tip": "foto",
+   "dur": 4.0,
+   "gorsel": "medya/i3.png",
+   "yon": "zoom-in",
+   "ekler": [
+    {
+     "tip": "isik",
+     "t": 0,
+     "x": 1530,
+     "y": 300,
+     "r": 260,
+     "guc": 0.6,
+     "titreme": 0.2,
+     "bagli": true,
+     "yanik": [
+      [
+       0.75,
+       99
+      ]
+     ]
+    },
+    {
+     "tip": "perde",
+     "t": 0,
+     "yon": "alt",
+     "guc": 0.55
+    },
+    {
+     "tip": "kart",
+     "metin": "Kırk yıl boyunca, her akşam aynı feneri yaktı.",
+     "kelimeler": [
+      0.2,
+      0.52,
+      0.76,
+      1.64,
+      1.88,
+      2.44,
+      2.68,
+      3.08
+     ],
+     "t": 0.05,
+     "konum": "sol-alt",
+     "genislik": 900,
+     "vurgu": [
+      "kırk",
+      "yıl"
+     ],
+     "kicker": "40 yıl"
+    }
+   ]
+  },
+  {
+   "tip": "foto",
+   "dur": 5.0,
+   "gorsel": "medya/i2.png",
+   "yon": "zoom-out",
+   "ekler": [
+    {
+     "tip": "isik",
+     "t": 0,
+     "x": 1543,
+     "y": 262,
+     "r": 150,
+     "guc": 0.8,
+     "titreme": 0.1,
+     "bagli": true
+    },
+    {
+     "tip": "huzme",
+     "t": 0,
+     "x": 1543,
+     "y": 262,
+     "aci": 182,
+     "aci_hiz": -3,
+     "uzunluk": 1500,
+     "acilim": 5,
+     "guc": 0.35,
+     "bagli": true
+    },
+    {
+     "tip": "perde",
+     "t": 0,
+     "yon": "sol",
+     "guc": 0.45
+    },
+    {
+     "tip": "kart",
+     "metin": "Kayalığın ucunda... tek başına.",
+     "kelimeler": [
+      0.04,
+      0.6,
+      1.68,
+      1.88
+     ],
+     "t": 0.05,
+     "konum": "sol",
+     "stil": "yalin",
+     "boyut": 78,
+     "metin_boyut": 72,
+     "genislik": 900,
+     "vurgu": [
+      "tek",
+      "başına"
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "foto",
+   "dur": 7.4,
+   "gorsel": "medya/i4.png",
+   "yon": "zoom-in",
+   "ekler": [
+    {
+     "tip": "yagmur",
+     "t": 0,
+     "yogunluk": 320,
+     "opaklik": 0.3
+    },
+    {
+     "tip": "simsek",
+     "anlar": [
+      0.02,
+      3.3
+     ],
+     "guc": 0.8
+    },
+    {
+     "tip": "perde",
+     "t": 0,
+     "yon": "sol",
+     "guc": 0.4
+    },
+    {
+     "tip": "kart",
+     "metin": "Bir kasım gecesi fırtına çıktı.",
+     "kelimeler": [
+      0.2,
+      0.44,
+      0.84,
+      1.32,
+      1.88
+     ],
+     "t": 0.05,
+     "konum": "sol-ust",
+     "genislik": 760,
+     "kicker": "Bir kasım gecesi",
+     "bitis": 3.2
+    },
+    {
+     "tip": "kart",
+     "metin": "Fenerin camı kırıldı... ve rüzgâr, alevi söndürdü.",
+     "kelimeler": [
+      2.76,
+      3.24,
+      3.56,
+      4.72,
+      5.08,
+      5.96,
+      6.32
+     ],
+     "t": 2.41,
+     "konum": "sol-ust",
+     "genislik": 780,
+     "vurgu": [
+      "söndürdü"
+     ],
+     "giris": "pop"
+    }
+   ]
+  },
+  {
+   "tip": "foto",
+   "dur": 6.2,
+   "gorsel": "medya/i4.png",
+   "kadraj": {
+    "x": 30,
+    "y": 85,
+    "s": 1.5
+   },
+   "filtre": "brightness(.55) saturate(.8)",
+   "yon": "pan-sag",
+   "ekler": [
+    {
+     "tip": "yagmur",
+     "t": 0,
+     "yogunluk": 260,
+     "opaklik": 0.25
+    },
+    {
+     "tip": "isik",
+     "t": 0.6,
+     "yol": [
+      [
+       0.6,
+       520,
+       610
+      ],
+      [
+       6.2,
+       980,
+       700
+      ]
+     ],
+     "r": 70,
+     "guc": 0.95,
+     "titreme": 0.35,
+     "renk": "255,200,110"
+    },
+    {
+     "tip": "isik",
+     "t": 0.6,
+     "yol": [
+      [
+       0.6,
+       520,
+       640
+      ],
+      [
+       6.2,
+       980,
+       730
+      ]
+     ],
+     "r": 220,
+     "guc": 0.25,
+     "titreme": 0.35,
+     "renk": "255,180,90"
+    },
+    {
+     "tip": "kart",
+     "metin": "Uzakta, karanlığın içinde, bir balıkçı teknesi kayalara doğru geliyordu.",
+     "kelimeler": [
+      0.4,
+      1.36,
+      2.0,
+      2.88,
+      3.12,
+      3.64,
+      4.16,
+      4.72,
+      5.04
+     ],
+     "t": 0.05,
+     "konum": "sag-ust",
+     "genislik": 780,
+     "vurgu": [
+      "kayalara"
+     ],
+     "ikon": "unlem"
+    }
+   ]
+  },
+  {
+   "tip": "foto",
+   "dur": 6.2,
+   "gorsel": "medya/i3.png",
+   "kadraj": {
+    "x": 72,
+    "y": 44,
+    "s": 1.9
+   },
+   "yon": "sabit",
+   "filtre": "brightness(.8)",
+   "ekler": [
+    {
+     "tip": "perde",
+     "t": 2.3,
+     "bitis": 3.56,
+     "yon": "tam",
+     "guc": 0.55
+    },
+    {
+     "tip": "perde",
+     "t": 4.94,
+     "yon": "tam",
+     "guc": 0.6
+    },
+    {
+     "tip": "golge",
+     "t": 0,
+     "x": 1485,
+     "y": 425,
+     "r": 150,
+     "guc": 0.95,
+     "yanik": [
+      [
+       0,
+       2.3
+      ],
+      [
+       3.66,
+       4.94
+      ]
+     ]
+    },
+    {
+     "tip": "isik",
+     "t": 0,
+     "x": 1485,
+     "y": 425,
+     "r": 380,
+     "guc": 0.7,
+     "titreme": 0.3,
+     "yanik": [
+      [
+       0,
+       2.3
+      ],
+      [
+       3.66,
+       4.94
+      ]
+     ]
+    },
+    {
+     "tip": "karusel",
+     "t": 0.45999999999999996,
+     "y": 700,
+     "x": 140,
+     "kart_genislik": 560,
+     "kartlar": [
+      {
+       "t": 0.45999999999999996,
+       "baslik": "Yaktı."
+      },
+      {
+       "t": 2.0999999999999996,
+       "baslik": "Söndü.",
+       "vurgu": [
+        "Söndü"
+       ]
+      },
+      {
+       "t": 3.3600000000000003,
+       "baslik": "Bir daha yaktı…"
+      },
+      {
+       "t": 4.74,
+       "baslik": "Yine söndü.",
+       "vurgu": [
+        "söndü"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "mektup",
+   "dur": 6.1,
+   "yon": "zoom-in",
+   "kagitlar": [
+    {
+     "x": 180,
+     "y": 160,
+     "w": 640,
+     "h": 470,
+     "aci": -10,
+     "satirlar": [
+      "Nesrin'im,",
+      "Fırtına dinince",
+      "limana döneceğim."
+     ],
+     "boyut": 48,
+     "giris": 0
+    },
+    {
+     "x": 640,
+     "y": 120,
+     "w": 680,
+     "h": 500,
+     "aci": 3,
+     "satirlar": [
+      "Her gece fenere bak,",
+      "ben de oradan",
+      "sana bakıyorum."
+     ],
+     "imza": "— H.",
+     "boyut": 48,
+     "giris": 0.2
+    },
+    {
+     "x": 1120,
+     "y": 230,
+     "w": 640,
+     "h": 480,
+     "aci": 9,
+     "satirlar": [
+      "Sevgili karım,",
+      "Işığın yandıkça",
+      "kaybolmam ben."
+     ],
+     "boyut": 48,
+     "giris": 0.4,
+     "kurdele": true
+    }
+   ],
+   "ekler": [
+    {
+     "tip": "isik",
+     "t": 0,
+     "x": 960,
+     "y": 1080,
+     "r": 1000,
+     "guc": 0.45,
+     "titreme": 0.2,
+     "renk": "255,150,60"
+    },
+    {
+     "tip": "perde",
+     "t": 0,
+     "yon": "alt",
+     "guc": 0.6
+    },
+    {
+     "tip": "kart",
+     "metin": "Denizde kaybettiği kocasının, ona yazdığı mektuplar...",
+     "kelimeler": [
+      1.88,
+      2.36,
+      3.0,
+      3.96,
+      4.24,
+      4.72
+     ],
+     "t": 1.53,
+     "konum": "orta-alt",
+     "genislik": 1200,
+     "vurgu": [
+      "kocasının"
+     ],
+     "kicker": "Sandıkta"
+    }
+   ]
+  },
+  {
+   "tip": "mektup",
+   "dur": 4.9,
+   "yon": "zoom-in",
+   "kagitlar": [
+    {
+     "x": 900,
+     "y": 200,
+     "w": 800,
+     "h": 560,
+     "aci": -3,
+     "satirlar": [
+      "Sevgili Nesrin,",
+      "Işığın yandıkça",
+      "yolumu hep bulurum.",
+      "Beni bekle."
+     ],
+     "imza": "— Halil",
+     "boyut": 56,
+     "giris": -1,
+     "yanma": {
+      "t": 2.26,
+      "sure": 4.0,
+      "x": 95,
+      "y": 100,
+      "son": 0.75
+     }
+    }
+   ],
+   "ekler": [
+    {
+     "tip": "isik",
+     "t": 2.06,
+     "x": 1640,
+     "y": 790,
+     "r": 700,
+     "guc": 0.9,
+     "titreme": 0.25,
+     "renk": "255,140,50"
+    },
+    {
+     "tip": "kivilcim",
+     "t": 2.26,
+     "x": 1590,
+     "y": 790,
+     "genislik": 500,
+     "adet": 70,
+     "yukseklik": 600
+    },
+    {
+     "tip": "kart",
+     "metin": "Bir an durdu. Sonra onları, teker teker ateşe verdi.",
+     "kelimeler": [
+      0.02,
+      0.18,
+      0.46,
+      1.38,
+      1.78,
+      2.58,
+      2.98,
+      3.46,
+      3.86
+     ],
+     "t": 0.05,
+     "konum": "sol-ust",
+     "genislik": 760,
+     "vurgu": [
+      "ateşe"
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "foto",
+   "dur": 6.8,
+   "gorsel": "medya/i2.png",
+   "yon": "zoom-in",
+   "filtre": "brightness(.5) saturate(.75)",
+   "ekler": [
+    {
+     "tip": "yagmur",
+     "t": 0,
+     "yogunluk": 160,
+     "opaklik": 0.18
+    },
+    {
+     "tip": "isik",
+     "t": 0,
+     "x": 1543,
+     "y": 262,
+     "r": 260,
+     "guc": 1.0,
+     "titreme": 0.15,
+     "bagli": true
+    },
+    {
+     "tip": "huzme",
+     "t": 0.2,
+     "x": 1543,
+     "y": 262,
+     "aci": 176,
+     "aci_hiz": -2.2,
+     "uzunluk": 1700,
+     "acilim": 6,
+     "guc": 0.6,
+     "bagli": true,
+     "buyu": {
+      "t": 1.64,
+      "sure": 1.6
+     }
+    },
+    {
+     "tip": "isik",
+     "t": 0,
+     "yol": [
+      [
+       0,
+       520,
+       640
+      ],
+      [
+       3.8,
+       640,
+       660
+      ],
+      [
+       6.8,
+       420,
+       700
+      ]
+     ],
+     "r": 60,
+     "guc": 0.9,
+     "titreme": 0.3,
+     "renk": "255,200,110"
+    },
+    {
+     "tip": "kart",
+     "metin": "Alev büyüdü. Işık denize uzandı...",
+     "kelimeler": [
+      0.2,
+      0.68,
+      1.64,
+      2.04,
+      2.56
+     ],
+     "t": 0.05,
+     "konum": "sol-ust",
+     "genislik": 720,
+     "bitis": 4.22
+    },
+    {
+     "tip": "kart",
+     "metin": "ve tekne, SON anda dümen kırdı!",
+     "kelimeler": [
+      3.64,
+      3.8,
+      4.52,
+      4.76,
+      5.08,
+      5.4
+     ],
+     "t": 3.29,
+     "konum": "sol-alt",
+     "genislik": 900,
+     "stil": "vurgu",
+     "vurgu": [
+      "SON"
+     ],
+     "metin_boyut": 58,
+     "giris": "pop"
+    }
+   ]
+  },
+  {
+   "tip": "foto",
+   "dur": 4.4,
+   "gorsel": "medya/i2.png",
+   "yon": "zoom-out",
+   "filtre": "brightness(1.2) saturate(1.15) sepia(.2) hue-rotate(-8deg)",
+   "giris_karartma": true,
+   "ekler": [
+    {
+     "tip": "perde",
+     "t": 0,
+     "yon": "sol",
+     "guc": 0.35
+    },
+    {
+     "tip": "kart",
+     "metin": "Sabah limanda, genç bir balıkçı onu bekliyordu.",
+     "kelimeler": [
+      0.6,
+      1.08,
+      1.96,
+      2.28,
+      2.44,
+      3.0,
+      3.28
+     ],
+     "t": 0.25,
+     "konum": "sol",
+     "genislik": 760,
+     "kicker": "Sabah"
+    }
+   ]
+  },
+  {
+   "tip": "mektup",
+   "dur": 5.6,
+   "yon": "zoom-in",
+   "arkaplan": "medya/i2.png",
+   "parlaklik": 0.55,
+   "kagitlar": [
+    {
+     "x": 620,
+     "y": 140,
+     "w": 700,
+     "h": 520,
+     "aci": -4,
+     "satirlar": [
+      "Sevgili Nesrin,",
+      "Işığın yandıkça",
+      "yolumu hep bulurum.",
+      "Işığını hiç söndürme."
+     ],
+     "boyut": 52,
+     "giris": 0,
+     "yanma": {
+      "t": -1,
+      "sure": 0,
+      "x": 100,
+      "y": 100,
+      "bas": 0.28
+     }
+    }
+   ],
+   "ekler": [
+    {
+     "tip": "kart",
+     "metin": "Elinde, rüzgârın kıyıya taşıdığı, yarısı yanmış tek bir mektup vardı.",
+     "kelimeler": [
+      0.04,
+      0.76,
+      1.32,
+      1.72,
+      2.68,
+      3.2,
+      3.64,
+      3.88,
+      4.08,
+      4.52
+     ],
+     "t": 0.05,
+     "konum": "orta-alt",
+     "genislik": 1250,
+     "vurgu": [
+      "yarısı",
+      "yanmış"
+     ]
+    }
+   ]
+  },
+  {
+   "tip": "mektup",
+   "dur": 8.9,
+   "yon": "zoom-in",
+   "son_karartma": true,
+   "arkaplan": "medya/i2.png",
+   "parlaklik": 0.35,
+   "kagitlar": [
+    {
+     "x": 210,
+     "y": 170,
+     "w": 1500,
+     "h": 740,
+     "aci": -2,
+     "ic": 80,
+     "satirlar": [
+      {
+       "metin": "...yolumu hep bulurum.",
+       "boyut": 70
+      },
+      {
+       "metin": "Işığını hiç söndürme.",
+       "boyut": 118,
+       "okuma": [
+        2.76,
+        3.26,
+        3.96,
+        4.2
+       ],
+       "vurgu": [
+        "söndürme"
+       ]
+      }
+     ],
+     "boyut": 70,
+     "giris": -1,
+     "yanma": {
+      "t": -1,
+      "sure": 0,
+      "x": 100,
+      "y": 100,
+      "bas": 0.3
+     }
+    }
+   ],
+   "ekler": [
+    {
+     "tip": "isik",
+     "t": 2.5599999999999996,
+     "x": 1100,
+     "y": 600,
+     "r": 900,
+     "guc": 0.35,
+     "titreme": 0.08,
+     "renk": "255,190,110"
+    }
+   ]
+  }
+ ],
+ "ses_katmani": [
+  {
+   "dosya": "sfx/n_aksam.wav",
+   "t": 0,
+   "db": -12,
+   "giris": 1.0,
+   "cikis": 2
+  },
+  {
+   "dosya": "sfx/n_aksam.wav",
+   "t": 10.5,
+   "sure": 6,
+   "db": -12,
+   "giris": 1.5,
+   "cikis": 1.5
+  },
+  {
+   "dosya": "sfx/n_kagit.wav",
+   "t": 0.2,
+   "db": -9
+  },
+  {
+   "dosya": "sfx/n_whoosh.wav",
+   "t": 6.6,
+   "db": -14
+  },
+  {
+   "dosya": "sfx/n_kibrit.wav",
+   "t": 7.4,
+   "db": -8
+  },
+  {
+   "dosya": "sfx/n_riser.wav",
+   "t": 12.0,
+   "db": -9
+  },
+  {
+   "dosya": "sfx/n_boom.wav",
+   "t": 16.0,
+   "db": -7
+  },
+  {
+   "dosya": "sfx/n_firtina.wav",
+   "t": 15.9,
+   "sure": 20,
+   "db": -10,
+   "giris": 0.3,
+   "cikis": 2.5
+  },
+  {
+   "dosya": "sfx/n_cam.wav",
+   "t": 19.2,
+   "db": -6
+  },
+  {
+   "dosya": "sfx/n_kibrit.wav",
+   "t": 30.6,
+   "db": -9
+  },
+  {
+   "dosya": "sfx/n_kibrit.wav",
+   "t": 32.9,
+   "db": -9
+  },
+  {
+   "dosya": "sfx/n_kagit.wav",
+   "t": 35.9,
+   "db": -9
+  },
+  {
+   "dosya": "sfx/n_ates.wav",
+   "t": 44.0,
+   "sure": 9,
+   "db": -6,
+   "giris": 0.6,
+   "cikis": 2.5
+  },
+  {
+   "dosya": "sfx/n_riser.wav",
+   "t": 47.6,
+   "db": -9
+  },
+  {
+   "dosya": "sfx/n_boom.wav",
+   "t": 51.25,
+   "db": -8
+  },
+  {
+   "dosya": "sfx/n_whoosh.wav",
+   "t": 53.3,
+   "db": -14
+  },
+  {
+   "dosya": "sfx/n_liman.wav",
+   "t": 53.6,
+   "db": -12,
+   "giris": 1.5,
+   "cikis": 3
+  },
+  {
+   "dosya": "sfx/n_kagit.wav",
+   "t": 58.1,
+   "db": -11
+  }
+ ]
+}

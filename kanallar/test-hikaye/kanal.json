@@ -1,0 +1,21 @@
+{
+  "ad": "Test hikâye kanalı",
+  "nis": "duygusal kısa hikâyeler",
+  "anlatim_tonu": "sıcak, gizemli, sakin",
+  "tema": {
+    "zemin": "#0A1216", "metin": "#F4EEE2", "vurgu": "#F2A950", "ikincil": "#9FB0B5", "kart": "#101C21", "cizgi": "#24363D",
+    "font": "'Inter Display','Inter',sans-serif", "grain": 0.08,
+    "fontlar": [
+      {"ad": "Caveat", "dosya": "fontlar/caveat-latin-400-normal.woff2", "agirlik": 400},
+      {"ad": "Caveat", "dosya": "fontlar/caveat-latin-ext-400-normal.woff2", "agirlik": 400, "aralik": "U+0100-024F,U+1E00-1EFF"},
+      {"ad": "Caveat", "dosya": "fontlar/caveat-latin-700-normal.woff2", "agirlik": 700},
+      {"ad": "Caveat", "dosya": "fontlar/caveat-latin-ext-700-normal.woff2", "agirlik": 700, "aralik": "U+0100-024F,U+1E00-1EFF"},
+      {"ad": "Cormorant", "dosya": "fontlar/cormorant-garamond-latin-600-italic.woff2", "agirlik": 600, "stil": "italic"},
+      {"ad": "Cormorant", "dosya": "fontlar/cormorant-garamond-latin-ext-600-italic.woff2", "agirlik": 600, "stil": "italic", "aralik": "U+0100-024F,U+1E00-1EFF"}
+    ]
+  },
+  "ses": {"saglayici": "elevenlabs", "voice_id": "fX2E2RN5ErvSbyB10f04", "model_id": "eleven_v4"},
+  "tempo": {"arka_plan_sn": [4, 8], "yazi_min_sn": 2},
+  "efekt_sesi": "kapali",
+  "yasaklar": ["ekran sarsıntısı"]
+}
