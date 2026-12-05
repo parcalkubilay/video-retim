@@ -1,0 +1,102 @@
+[
+ {
+  "dosya": "medya/nil_sts121.jpg",
+  "baslik": "Earth view over Egypt and the Nile River taken during STS-121",
+  "yazar": "JSC",
+  "lisans": "NASA (genellikle telifsiz; logo ve kişiler için ayrı kurallar)",
+  "durum": "uygun",
+  "kaynak": "nasa",
+  "kaynak_sayfa": "https://images.nasa.gov/details/sts121-334-026",
+  "tarih": "2006-07-04"
+ },
+ {
+  "dosya": "medya/ucayali_peru.jpg",
+  "baslik": "The Ucayali River in the lowland Amazon rainforest of central Peru",
+  "yazar": "JSC",
+  "lisans": "NASA (genellikle telifsiz; logo ve kişiler için ayrı kurallar)",
+  "durum": "uygun",
+  "kaynak": "nasa",
+  "kaynak_sayfa": "https://images.nasa.gov/details/iss074e0492148",
+  "tarih": "2026-04-15"
+ },
+ {
+  "dosya": "medya/nil_uzay.jpg",
+  "baslik": "ISS035-E-007148 Nile - Sinai - Dead Sea - Wide Angle View.jpg",
+  "yazar": "Expedition 35 Crew\nImage courtesy of the NASA Johnson Space Center, Image Science &amp; Analysis Laboratory\nDerivative w",
+  "lisans": "Public domain",
+  "durum": "uygun",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:ISS035-E-007148_Nile_-_Sinai_-_Dead_Sea_-_Wide_Angle_View.jpg",
+  "tarih": "2013-03-20 09:02:43"
+ },
+ {
+  "dosya": "medya/nil_1870.jpg",
+  "baslik": "Miscellanea, Egyptian landscape, 1870-1888, photo 8 of 32 - Archivio fotografico Museo Egizio, Turin INV32 011.jpg",
+  "yazar": "Antonio Beato",
+  "lisans": "CC0",
+  "durum": "uygun",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:Miscellanea,_Egyptian_landscape,_1870-1888,_photo_8_of_32_-_Archivio_fotografico_Museo_Egizio,_Turin_INV32_011.jpg",
+  "tarih": "from 1870 until 1888date QS:P571,+1850-0"
+ },
+ {
+  "dosya": "medya/amazon_modis.jpg",
+  "baslik": "Amazon River (MODIS 2025-07-20).jpg",
+  "yazar": "MODIS Land Rapid Response Team, NASA GSFC",
+  "lisans": "Public domain",
+  "durum": "uygun",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:Amazon_River_(MODIS_2025-07-20).jpg",
+  "tarih": "Taken on 15 July 2025"
+ },
+ {
+  "dosya": "medya/iss_nil.webm",
+  "baslik": "Day Pass down the Red Sea.ogv",
+  "yazar": "ISS Expedition 29 crew",
+  "lisans": "Public domain",
+  "durum": "uygun",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:Day_Pass_down_the_Red_Sea.ogv",
+  "tarih": "2011-09-17"
+ },
+ {
+  "dosya": "medya/amazon_uydu_anim.webm",
+  "baslik": "Amazon River Snakes Through the Rainforest (CIRA 2026-07-08 - nolabels).webm",
+  "yazar": "GOES imagery: CSU/CIRA &amp; NOAA",
+  "lisans": "Public domain",
+  "durum": "uygun",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:Amazon_River_Snakes_Through_the_Rainforest_(CIRA_2026-07-08_-_nolabels).webm",
+  "tarih": "Taken on 8 July 2026"
+ },
+ {
+  "dosya": "medya/and_sis.webm",
+  "baslik": "Fog pushes up against the Peruvian Andes (CIRA 2019-06-13).webm",
+  "yazar": "GOES imagery: CSU/CIRA &amp; NOAA",
+  "lisans": "Public domain",
+  "durum": "uygun",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:Fog_pushes_up_against_the_Peruvian_Andes_(CIRA_2019-06-13).webm",
+  "tarih": "Taken on 13 June 2019"
+ },
+ {
+  "dosya": "medya/iquitos_timelapse.webm",
+  "baslik": "Google Timelapse- Iquitos, Peru.webm",
+  "yazar": "Google Earth",
+  "lisans": "CC BY 3.0",
+  "durum": "uygun-atif",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:Google_Timelapse-_Iquitos,_Peru.webm",
+  "tarih": "2016-11-29"
+ },
+ {
+  "dosya": "medya/amazonas_1918.webm",
+  "baslik": "Amazonas, O Maior Rio do Mundo (1918 - 1920) - Trechos - Silvino Santos - Cinema Brasileiro.webm",
+  "yazar": "Cinema Brasileiro Archives [CBA]",
+  "lisans": "Public domain",
+  "durum": "uygun",
+  "kaynak": "wikimedia",
+  "kaynak_sayfa": "https://commons.wikimedia.org/wiki/File:Amazonas,_O_Maior_Rio_do_Mundo_(1918_-_1920)_-_Trechos_-_Silvino_Santos_-_Cinema_Brasileiro.webm",
+  "tarih": "2023-10-30"
+ }
+]

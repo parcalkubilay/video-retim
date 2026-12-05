@@ -1,0 +1,6 @@
+node_modules/
+projeler/*/cikti/
+projeler/*/parcalar/
+projeler/*/onizleme/
+projeler/*/adaylar/
+*.tmp.mp4
